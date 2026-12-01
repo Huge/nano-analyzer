@@ -58,8 +58,9 @@
     .pats-supporter-name a:focus-visible::after { outline: 2px solid #a5b4fc; outline-offset: 3px; }
     .pats-supporter:hover .pats-supporter-name a, .pats-supporter-name a:focus-visible { color: #c7d2fe; text-decoration: underline; text-underline-offset: 3px; }
     .pats-supporter-role { display: inline-block; padding: 3px 10px; border-radius: var(--radius-full); border: 1px solid rgba(99, 102, 241, 0.4); background: rgba(99, 102, 241, 0.12); color: #c7d2fe; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.02em; }
-    .pats-supporter p { margin: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.55; }
-    .pats-supporter-url { margin-top: 4px; font-family: var(--font-mono); font-size: 0.85rem; color: #a5b4fc; }
+    .pats-supporter p { margin: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.55; text-wrap: pretty; }
+    .pats-supporter .nowrap { white-space: nowrap; }
+    .pats-supporter-url { margin-top: auto; padding-top: 4px; font-family: var(--font-mono); font-size: 0.85rem; color: #a5b4fc; }
     .pats-supporter:hover .pats-supporter-url, .pats-supporter:focus-within .pats-supporter-url { color: #c7d2fe; }
     /* Section links: a # permalink and a copy/share button after each section title.
        Kept outside the <h2> so the heading's accessible name stays just the title;
@@ -360,7 +361,7 @@
             <h3 class="pats-supporter-name"><a href="https://cogeanu.com/" target="_blank" rel="noopener" aria-describedby="supporter-cogeanu-url">Marius Cogeanu</a></h3>
             <span class="pats-supporter-role">Infrastructure sponsor</span>
           </div>
-          <p>Offensive security and cybersecurity leadership. Sponsors infrastructure capacity that keeps the pro-bono open-source scanning queue moving.</p>
+          <p>Offensive security and cybersecurity leadership. Sponsors infrastructure capacity that keeps the <span class="nowrap">pro-bono</span> open-source scanning queue moving.</p>
           <div class="pats-supporter-url"><span id="supporter-cogeanu-url">cogeanu.com</span> <span aria-hidden="true">&rarr;</span></div>
         </article>
       </div>
