@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+  <title>VectorCraft: soubor menší než 1 KB mohl aplikaci shodit | BudgetScan</title>
+  <meta name="description" content="Pět nálezů skenu ve VectorCraftu, kde podvržený dokument řídil paměť nebo smyčky bez limitu; opravil je Matej Vrzala a vyšly ve v0.15.0 22. 10. 2026.">
+  <link rel="canonical" href="https://huge.github.io/nano-analyzer/cz/stories/vectorcraft-crafted-file-dos/">
+  <link rel="alternate" hreflang="en" href="https://huge.github.io/nano-analyzer/stories/vectorcraft-crafted-file-dos/">
+  <link rel="alternate" hreflang="cs" href="https://huge.github.io/nano-analyzer/cz/stories/vectorcraft-crafted-file-dos/">
+  <link rel="alternate" hreflang="x-default" href="https://huge.github.io/nano-analyzer/stories/vectorcraft-crafted-file-dos/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BudgetScan">
+  <meta property="og:title" content="VectorCraft: soubor menší než 1 KB mohl aplikaci shodit">
+  <meta property="og:description" content="Pět nálezů skenu ve VectorCraftu, kde podvržený dokument řídil paměť nebo smyčky bez limitu; opravil je Matej Vrzala a vyšly ve v0.15.0 22. 10. 2026.">
+  <meta property="og:url" content="https://huge.github.io/nano-analyzer/cz/stories/vectorcraft-crafted-file-dos/">
+  <meta property="og:locale" content="cs_CZ">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#07090e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L3 7V12C3 17.52 6.84 22.48 12 24C17.16 22.48 21 17.52 21 12V7L12 2Z' fill='%236366f1' fill-opacity='.35' stroke='%236366f1' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-grid"></div>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../../" class="brand-logo">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logo-grad" x1="3" y1="2" x2="21" y2="24" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6366f1"/>
+                <stop offset="1" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+            <path d="M12 2L3 7V12C3 17.52 6.84 22.48 12 24C17.16 22.48 21 17.52 21 12V7L12 2Z" fill="url(#logo-grad)" fill-opacity="0.2" stroke="url(#logo-grad)" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M12 6V18M8 10L12 6L16 10" stroke="#818cf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="brand-name">BudgetScan<span class="badge-v">Pay-Per-Scan</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="../../">Přehled</a>
+        <a href="../">Příběhy úspěchu</a>
+        <a href="../../how-to/">Průvodce</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../../../stories/vectorcraft-crafted-file-dos/" class="btn btn-secondary lang-btn">🌐 English</a>
+        <a href="../" class="btn btn-primary">Všechny příběhy</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc">
+    <div class="container doc-container">
+      <p><span class="tag-status tag-available">Vydáno ve v0.15.0, 22. 10. 2026</span> &nbsp;Pět oprav v upstreamu VectorCraftu</p>
+      <h1>VectorCraft: soubor menší než 1&#160;KB mohl aplikaci shodit</h1>
+      <p><a href="https://github.com/storytold/vectorcraft" target="_blank" rel="noopener">VectorCraft</a> je open-source nástroj pro vektorovou grafiku napsaný od nuly v Rustu a na GitHubu má asi 12 000 hvězd. Běží na desktopu i v prohlížeči a ovládat ho jde i z příkazové řádky, přes MCP a přes řídicí kanál. Sken jeho stromu z 12. 10. 2026 označil místa, kde čísla načtená z dokumentu řídila spotřebu paměti nebo smyčky bez jakéhokoli limitu. Většina podnětů ze skenu ruční kontrolou neprošla, pět ano. Náš kolega Matej Vrzala (<code class="code-tag">Matoo125</code>) z každého udělal pull request s regresním testem. Správci všech pět začlenili 19. a 20. 10. a vyšly ve v0.15.0 22. 10.</p>
+      <div class="maintainer-quote">
+        <span>💬</span>
+        <em>&bdquo;Thanks @Matoo125, merged: a good catch, since a tiny file could take the app down.&ldquo;</em>
+        <span class="author-tag">&mdash; BFlat (<code class="code-tag">bflatastic</code>), správce VectorCraftu, u #3163</span>
+      </div>
+
+      <h2 id="fixes">Pět oprav</h2>
+      <p>Všech pět má stejný vzorec: vlastní příkazy editoru držely hodnotu v mezích, ale dokument načtený ze souboru mohl nést libovolnou hodnotu a další kód jí věřil.</p>
+      <ul>
+        <li><strong>Mnohoúhelník se čtyřmi miliardami stran (<a href="https://github.com/storytold/vectorcraft/pull/3163" target="_blank" rel="noopener">#3163</a>).</strong> Každý příkaz drží živý mnohoúhelník na 3 až 1000 stranách, ale soubor mohl obsahovat <code class="code-tag">"sides": 4000000000</code>. Výběr takového mnohoúhelníku vytvořil jeden roh na každou stranu a žádal desítky gigabajtů. Počet stran se teď omezí na 3&#8211;1000 už při čtení souboru.</li>
+        <li><strong>Gradientní síť, jejíž velikost přeteče (<a href="https://github.com/storytold/vectorcraft/pull/3193" target="_blank" rel="noopener">#3193</a>).</strong> Kontrola platnosti násobila <code class="code-tag">(rows + 1) * (cols + 1)</code> bez kontroly přetečení. V release buildu se obrovská mřížka přetočila na nulu a prázdná síť prošla jako platná; ve verzi pro prohlížeč, kde má <code class="code-tag">usize</code> 32 bitů, stačilo 65 535 řádků a sloupců. Počet se teď počítá s kontrolou přetečení a mřížka, kterou nejde spočítat, se bere jako poškozená.</li>
+        <li><strong>Mazání čáry v poškozené síti (<a href="https://github.com/storytold/vectorcraft/pull/3194" target="_blank" rel="noopener">#3194</a>).</strong> Síť s menším počtem bodů, než slibují její řádky a sloupce, přiměla nástroj Mesh sahat za konec seznamu bodů. Desktopová aplikace panic zachytila, webová, která takovou pojistku nemá, spadla. Odebírání čar sítě teď síť nejdřív zkontroluje, stejně jako to už dělaly ostatní operace se sítí.</li>
+        <li><strong>Opakování uvnitř opakování (<a href="https://github.com/storytold/vectorcraft/pull/3223" target="_blank" rel="noopener">#3223</a>).</strong> Jeden Repeat vytvoří nejvýš 250 000 instancí, ale jeho zdroj může obsahovat další Repeat. Mřížka 500&#215;500 z mřížek 500&#215;500 žádá 62,5 miliardy instancí. Vnořená opakování teď sdílejí jeden rozpočet 250 000.</li>
+        <li><strong>Vzorky uvnitř dlaždic vzorku při exportu do EMF (<a href="https://github.com/storytold/vectorcraft/pull/3224" target="_blank" rel="noopener">#3224</a>).</strong> Každá výplň vzorkem měla strop, ale vzorek, jehož dlaždice obsahují další vzorek, násobil počet na každé úrovni vnoření. Export do EMF, ke kterému se dostane příkazová řádka, MCP i řídicí kanál, mohl vyčerpat paměť nebo se zaseknout. Export má teď jeden sdílený rozpočet dlaždic a po jeho vyčerpání použije plnou barvu s varováním.</li>
+      </ul>
+
+      <h2 id="why">Proč na pádu kvůli souboru záleží</h2>
+      <p>Takové chyby se snadno odbudou slovy &bdquo;jen to spadne&ldquo;. Opravit je ale stojí za to:</p>
+      <ul>
+        <li><strong>Spouštěčem je otevření souboru.</strong> Návrhy, šablony a podklady putují e-mailem, chatem, sdílenými disky a ze stahovacích webů. Nikdo nečeká, že otevření souboru může uškodit, takže si nikdo nedává pozor.</li>
+        <li><strong>Škoda dopadne na ostatní práci oběti.</strong> Pád kvůli nedostatku paměti vezme s sebou všechny otevřené dokumenty a neuložené změny se ztratí. Na stroji, kterému dochází paměť, se navíc může zpomalit celý systém nebo začne ukončovat nesouvisející programy.</li>
+        <li><strong>Malý vstup koupí obrovské množství práce.</strong> Pár set bajtů si řeklo o miliardy instancí nebo desítky gigabajtů. Právě tenhle poměr umožní jednomu malému souboru zastavit celý proces.</li>
+        <li><strong>Nástroje čím dál častěji otevírají soubory, které nikdo neviděl.</strong> Když jde editor ovládat z příkazové řádky nebo AI agentem přes MCP, otevírají soubory skripty, převodníky, generátory náhledů a agenti. Tam soubor, který se zasekne nebo vyčerpá paměť, zastaví celou linku nebo sdílený server, ne jen jedno okno, a spustit to může kdokoli, kdo do té linky dostane soubor.</li>
+        <li><strong>Limit hlídaný jen v uživatelském rozhraní není limit.</strong> Všech pět chyb mělo někde mez: nástroj mnohoúhelník, jeden Repeat, jedna výplň vzorkem. Mezera byla v tom, že mez neplatila pro všechno, co může říct soubor. Kontrola hodnot při čtení dokumentu, aritmetika s kontrolou přetečení u velikostí a jeden sdílený rozpočet pro vnořená rozbalování tuhle mezeru zavřou.</li>
+      </ul>
+      <p>Protože je VectorCraft napsaný v bezpečném Rustu, končí tyto chyby panikou, pádem nebo zaseknutím, ne poškozením paměti. Stojí dostupnost a neuloženou práci, ne data ani kontrolu nad strojem. Stejné vzorce v kódu v C nebo C++, tedy nekontrolované násobení nebo index za koncem bufferu, jsou klasickou cestou k exploitům poškozujícím paměť.</p>
+
+      <h2 id="timeline">Časová osa</h2>
+      <ul class="story-timeline">
+        <li><strong>12. 10. 2026.</strong> Sken VectorCraftu v commitu <code class="code-tag">f5fab83</code>; podněty jsme další den ručně prověřili a většinu vyvrátili.</li>
+        <li><strong>19. 10.</strong> Matej Vrzala otevřel <a href="https://github.com/storytold/vectorcraft/pull/3163" target="_blank" rel="noopener">#3163</a>; BFlat ho po plném CI projektu týž den začlenil.</li>
+        <li><strong>20. 10.</strong> Otevřel <a href="https://github.com/storytold/vectorcraft/pull/3193" target="_blank" rel="noopener">#3193</a>, <a href="https://github.com/storytold/vectorcraft/pull/3194" target="_blank" rel="noopener">#3194</a>, <a href="https://github.com/storytold/vectorcraft/pull/3223" target="_blank" rel="noopener">#3223</a> a <a href="https://github.com/storytold/vectorcraft/pull/3224" target="_blank" rel="noopener">#3224</a>; Dylan M. Taylor všechny čtyři týž den začlenil.</li>
+        <li><strong>21.&#8211;22. 10.</strong> <a href="https://github.com/storytold/vectorcraft/releases/tag/v0.14.0" target="_blank" rel="noopener">v0.14.0</a> přinesla opravu mnohoúhelníku a <a href="https://github.com/storytold/vectorcraft/releases/tag/v0.15.0" target="_blank" rel="noopener">v0.15.0</a> všech pět.</li>
+      </ul>
+
+      <h2 id="takeaway">Jak to číst</h2>
+      <p>Každá chyba vyžaduje, aby někdo otevřel, vybral nebo exportoval podvržený dokument, a nejhorší výsledek je pád nebo zaseknutí se ztrátou neuložené práce. Jde o opravy pádů a zaseknutí, ne o vzdálené spuštění kódu ani únik dat. Naše triáž většinu ohodnotila jako vysokou závažnost; správci závažnost neurčovali, opravy začlenili. Nálezy jsou podněty pro lidi, ne rozsudky.</p>
+
+      <h2 id="sources">Zdroje</h2>
+      <ul>
+        <li><a href="https://github.com/storytold/vectorcraft/pull/3163" target="_blank" rel="noopener">#3163: mnohoúhelník ze souboru má 3 až 1000 stran</a></li>
+        <li><a href="https://github.com/storytold/vectorcraft/pull/3193" target="_blank" rel="noopener">#3193: gradientní síť, jejíž počet bodů přeteče, je poškozená</a></li>
+        <li><a href="https://github.com/storytold/vectorcraft/pull/3194" target="_blank" rel="noopener">#3194: mazání čar ponechá poškozenou síť beze změny</a></li>
+        <li><a href="https://github.com/storytold/vectorcraft/pull/3223" target="_blank" rel="noopener">#3223: vnořená opakování se zastaví na celkem 250 000 instancích</a></li>
+        <li><a href="https://github.com/storytold/vectorcraft/pull/3224" target="_blank" rel="noopener">#3224: dlaždice vzorků v exportu EMF se zastaví na celkem 250 000</a></li>
+        <li><a href="https://github.com/storytold/vectorcraft/releases/tag/v0.15.0" target="_blank" rel="noopener">VectorCraft v0.15.0</a></li>
+      </ul>
+      <p><a href="../">&larr; Zpět na příběhy úspěchu</a></p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 BudgetScan. Postaveno na <a href="https://github.com/weareaisle/nano-analyzer" target="_blank" rel="noopener">nano-analyzer</a>, open-source skeneru od AISLE (Apache-2.0, <a href="https://aisle.com/blog/system-over-model-zero-day-discovery-at-the-jagged-frontier" target="_blank" rel="noopener">představení na jejich blogu</a>), který dále rozšiřujeme. BudgetScan je inspirován AISLE&trade;, ale není s ním nijak obchodně spojen. <a href="../../privacy/">Soukromí a provozovatel</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
