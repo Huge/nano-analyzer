@@ -97,7 +97,29 @@
         <p class="section-subtitle">Click into any story to read the technical write-up, the timeline, and the upstream pull requests or commits.</p>
       </div>
 
-      <!-- Story 1: ai-job-search -->
+      <!-- Story 1: VectorCraft -->
+      <article class="story-card">
+        <span class="story-badge">Released upstream &bull; October 2026</span>
+        <h3><a href="vectorcraft-crafted-file-dos/">VectorCraft: a file under 1&#160;KB could take the app down</a></h3>
+        <p><a href="https://github.com/storytold/vectorcraft" target="_blank" rel="noopener">VectorCraft</a> is an open-source vector art tool in Rust, with about 12,000 stars. A document could ask for a polygon with four billion sides, a gradient mesh whose size overflowed, or repeats and patterns nested into billions of copies, while the editor's own commands kept the same values within bounds. Matej Vrzala turned five scan findings into pull requests with tests, and the maintainers merged all five within two days.</p>
+        <div class="maintainer-quote">
+          <span>💬</span>
+          <em>&ldquo;a good catch, since a tiny file could take the app down.&rdquo;</em>
+          <span class="author-tag">&mdash; BFlat (VectorCraft)</span>
+        </div>
+        <ul class="story-timeline">
+          <li><strong>19&#8211;20 Oct 2026.</strong> Pull requests #3163, #3193, #3194, #3223 and #3224 opened and merged.</li>
+          <li><strong>22 Oct.</strong> All five released in v0.15.0.</li>
+        </ul>
+        <ul class="story-links">
+          <li><a href="vectorcraft-crafted-file-dos/"><strong>Read the full story &rarr;</strong></a></li>
+          <li><a href="https://github.com/storytold/vectorcraft/pull/3163" target="_blank" rel="noopener">Pull request #3163</a></li>
+          <li><a href="https://github.com/storytold/vectorcraft/releases/tag/v0.15.0" target="_blank" rel="noopener">Release v0.15.0</a></li>
+        </ul>
+        <p class="story-caveat"><strong>How to read this.</strong> Each bug needs someone to open or export a crafted file, and the worst outcome is a crash or hang with lost unsaved work: availability fixes, not code execution. The full story explains why that still matters once scripts and agents open files for you. Findings are leads for people, not verdicts.</p>
+      </article>
+
+      <!-- Story 2: ai-job-search -->
       <article class="story-card">
         <span class="story-badge">Fixed upstream &bull; October 2026</span>
         <h3><a href="ai-job-search-robots-and-gitignore-guards/">ai-job-search: a slow robots.txt rule, a loose curl call and a gitignore guard git disagreed with</a></h3>
@@ -119,7 +141,7 @@
         <p class="story-caveat"><strong>How to read this.</strong> The maintainer rated each finding lower than our triage did: a local check that hangs, a blind request on direct calls, and a bypass that shows up in a reviewed diff. These are fixes to the project's own safety tools, not remote holes. Findings are leads for people, not verdicts.</p>
       </article>
 
-      <!-- Story 2: oauth2 for Ruby -->
+      <!-- Story 3: oauth2 for Ruby -->
       <article class="story-card">
         <span class="story-badge">Released upstream &bull; October 2026</span>
         <h3><a href="oauth2-ruby-credential-leaks/">oauth2 for Ruby: secrets followed redirects and leaked into errors</a></h3>
@@ -142,7 +164,7 @@
         <p class="story-caveat"><strong>How to read this.</strong> The redirect leak needs a compromised or misconfigured token endpoint or proxy, and the error leak needs a token-less response, so these are hardening fixes, not remote exploits. Findings are leads for people, not verdicts.</p>
       </article>
 
-      <!-- Story 3: Gemma 4 Benchmark -->
+      <!-- Story 4: Gemma 4 Benchmark -->
       <article class="story-card">
         <span class="story-badge">Benchmark Report &bull; Hacktoberfest 2026</span>
         <h3><a href="gemma-armv9-65k-vulnerability-triage/">The ARMv9 Speed Paradox: Auditing Real-World Code with Gemma 4 on Bare Metal</a></h3>
@@ -158,7 +180,7 @@
         </ul>
       </article>
 
-      <!-- Story 4: Orca -->
+      <!-- Story 5: Orca -->
       <article class="story-card">
         <span class="story-badge">Fixed upstream &bull; October 2026</span>
         <h3><a href="orca-ssh-identity-file-read/">Orca: reading an SSH identity file could freeze the app</a></h3>
@@ -181,7 +203,7 @@
         <p class="story-caveat"><strong>How to read this.</strong> The key paths come from the user&rsquo;s own SSH configuration, so this is a robustness fix, not a vulnerability. Findings are leads for people, not verdicts.</p>
       </article>
 
-      <!-- Story 5: mise -->
+      <!-- Story 6: mise -->
       <article class="story-card">
         <span class="story-badge">Released upstream &bull; October 2026</span>
         <h3><a href="mise-aqua-template-unterminated-string/">mise: unterminated string in an aqua template hung the lexer</a></h3>
@@ -203,7 +225,7 @@
         <p class="story-caveat"><strong>How to read this.</strong> Triage imagined a malicious registry; in practice the templates come from the bundled or user-chosen registries, so it is a hang on a broken entry. Findings are leads for people, not verdicts.</p>
       </article>
 
-      <!-- Story 6: KDE Connect -->
+      <!-- Story 7: KDE Connect -->
       <article class="story-card">
         <span class="story-badge">Released upstream &bull; October 2026</span>
         <h3><a href="kdeconnect-bluetooth-packet-size/">KDE Connect: unbounded Bluetooth packet buffer on Android</a></h3>
@@ -226,7 +248,7 @@
         <p class="story-caveat"><strong>How to read this.</strong> The scanner&rsquo;s triage called the attacker remote; reading the code narrowed it to an opt-in backend and an already paired device. Findings are leads for people, not verdicts.</p>
       </article>
 
-      <!-- Story 7: ProFTPD -->
+      <!-- Story 8: ProFTPD -->
       <article class="story-card">
         <span class="story-badge">Merged upstream &bull; October 2026</span>
         <h3><a href="proftpd-mod-sftp-pam-response-index/">ProFTPD: keyboard-interactive answers matched to the wrong PAM prompts</a></h3>
@@ -249,7 +271,7 @@
         <p class="story-caveat"><strong>How to read this.</strong> The scanner&rsquo;s triage overstated the reach; reading the receiving code narrowed it to PAM stacks that mix messages and prompts. Findings are leads for people, not verdicts.</p>
       </article>
 
-      <!-- Story 8: Windmill -->
+      <!-- Story 9: Windmill -->
       <article class="story-card">
         <span class="story-badge">Released upstream &bull; October 2026</span>
         <h3><a href="windmill-s3-ai-attachment-size-limit/">Windmill: unbounded S3 downloads for AI attachments</a></h3>
@@ -273,7 +295,7 @@
         <p class="story-caveat"><strong>How to read this.</strong> Our patch was only a partial mitigation; the maintainer&rsquo;s fix is better. Findings are leads for people, not verdicts.</p>
       </article>
 
-      <!-- Story 9: Himalaya -->
+      <!-- Story 10: Himalaya -->
       <article class="story-card">
         <span class="story-badge">Merged &bull; Shared library hardening &bull; October 2026</span>
         <h3><a href="himalaya-terminal-injection-sanitization/">Himalaya: terminal escape injection and BiDi spoofing defense in Rust email tables</a></h3>
@@ -299,7 +321,7 @@
         <p class="story-caveat"><strong>How to read this.</strong> Automated scanning detected an input-sanitization gap, and close collaboration with the maintainer turned a single bug fix into a shared function the other Pimalaya CLI tools can adopt. Findings are actionable leads for humans, not unquestioned verdicts.</p>
       </article>
 
-      <!-- Story 10: tmux -->
+      <!-- Story 11: tmux -->
       <article class="story-card">
         <span class="story-badge">Fixed in OpenBSD and tmux upstream &bull; October 2026</span>
         <h3><a href="tmux-copy-mode-null-dereference/">tmux: server crash on copy-mode -S without attached client</a></h3>
@@ -323,7 +345,7 @@
         <p class="story-caveat"><strong>How to read this.</strong> The scanner flagged the unguarded pointer as an actionable lead, and an engineer confirmed the control flow, isolated the hook trigger, wrote the test, and reported the fix. Upstream maintainer Nicholas Marriott validated and committed it to OpenBSD. Findings are leads for people, not verdicts.</p>
       </article>
 
-      <!-- Story 11: dnsmasq -->
+      <!-- Story 12: dnsmasq -->
       <article class="story-card">
         <span class="story-badge">Fixed upstream &bull; October 2026</span>
         <h3><a href="dnsmasq-slaac-stale-hostname/">dnsmasq: stale SLAAC name records after a DHCP lease loses its hostname</a></h3>
@@ -347,7 +369,7 @@
         <p class="story-caveat"><strong>How to read this.</strong> The scanner found a symptom; the maintainer found the cause. Findings are leads for people, not verdicts.</p>
       </article>
 
-      <!-- Story 12: Yopass -->
+      <!-- Story 13: Yopass -->
       <article class="story-card">
         <span class="story-badge">First hit on open source &bull; September 2026</span>
         <h3><a href="yopass-oidc-email-verified/">Yopass: unverified emails could pass OIDC domain restrictions</a></h3>
