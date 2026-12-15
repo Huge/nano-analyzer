@@ -17,7 +17,7 @@
   <meta property="og:locale" content="cs_CZ">
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#0b0b0d">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L3 7V12C3 17.52 6.84 22.48 12 24C17.16 22.48 21 17.52 21 12V7L12 2Z' fill='%236366f1' fill-opacity='.35' stroke='%236366f1' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L3 7V12C3 17.52 6.84 22.48 12 24C17.16 22.48 21 17.52 21 12V7L12 2Z' fill='%239aa8ff' fill-opacity='.35' stroke='%239aa8ff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -31,8 +31,8 @@
         <a href="stories/">Novinky</a>
       </nav>
       <div class="nav-actions">
-        <a href="../" class="lang-btn" lang="en" hreflang="en" aria-label="English version">EN</a>
-        <a href="#contact" class="btn btn-primary">Napište nám</a>
+        <a href="../" class="lang-btn" lang="en" hreflang="en" aria-label="EN — English version">EN</a>
+        <a href="#contact" class="btn btn-nav">Napište nám</a>
       </div>
     </div>
   </header>
@@ -40,8 +40,9 @@
   <main>
     <section class="hero">
       <div class="container hero-container">
-        <span class="eyebrow"><span class="pulse-dot"></span>Raný přístup</span>
+        <span class="eyebrow"><span class="pulse-dot"></span>Předběžný přístup</span>
         <h1 class="hero-title">Skenujeme kód a hledáme bezpečnostní chyby.</h1>
+        <p class="hero-subtitle">Bezpečnostní revize kódu s cenovým a časovým limitem, který určíte &mdash; každý nález prověříme dřív, než ho uvidíte.</p>
         <div class="hero-cta-group">
           <a href="#fixes" class="btn btn-primary btn-lg">Naše opravy</a>
           <a href="stories/patch-all-the-software/" class="btn btn-outline btn-lg">Patch All the Software: otevřená výzva</a>
@@ -50,7 +51,7 @@
           <li><strong>25</strong><span>open-source projektů přijalo naše opravy</span></li>
           <li><strong>50+</strong><span>oprav začleněných do upstreamu</span></li>
           <li><strong>30+</strong><span>dalších čeká na revizi</span></li>
-          <li><strong>$0</strong><span>účtováno správcům projektů</span></li>
+          <li><strong>0&#160;Kč</strong><span>účtováno správcům projektů</span></li>
         </ul>
       </div>
     </section>
@@ -66,11 +67,11 @@
             <li><strong>Analýza</strong>Zmapujeme váš kód a naplánujeme revizi tak, aby se vešla do rozpočtu.</li>
             <li><strong>Revize</strong>Každý soubor se čte s bezpečnostním kontextem a hledají se v něm možné chyby.</li>
             <li><strong>Ověření</strong>Skeptičtí recenzenti se snaží každý nález vyvrátit; nerozhodné případy rozsoudí arbitr.</li>
-            <li><strong>Report</strong>Dostanete nálezy, které obstály, s opravami a s přehledem, co se prošlo a kolik to stálo.</li>
+            <li><strong>Report</strong>Dostanete nálezy, které obstály, s návrhem opravy a s přehledem, co se prošlo a kolik to stálo.</li>
           </ol>
           <figure class="diagram">
-            <a href="../img/aisle-nano-analyzer.png" target="_blank" rel="noopener"><img src="../img/aisle-nano-analyzer.png" width="1574" height="1072" loading="lazy" alt="Schéma: zdrojový soubor prochází generováním kontextu, detekcí zranitelností, koly skeptické triáže a arbitrem; zůstane jeden platný nález."></a>
-            <figcaption>Průběh revize. Schéma: AISLE. Kliknutím zvětšíte.</figcaption>
+            <a href="../img/aisle-nano-analyzer.png" target="_blank" rel="noopener"><img src="../img/aisle-nano-analyzer.png" width="1574" height="1070" loading="lazy" alt="Schéma: zdrojový soubor prochází generováním kontextu, detekcí zranitelností, koly skeptické triáže a arbitrem; zůstane jeden platný nález."></a>
+            <figcaption>Průběh revize. Schéma: AISLE. Kliknutím otevřete v plné velikosti.</figcaption>
           </figure>
         </div>
       </div>
@@ -80,14 +81,14 @@
       <div class="container">
         <div class="section-header">
           <h2 class="section-title">Co umí</h2>
-          <p class="section-subtitle">BudgetScan najde bezpečnostní chyby ve vašem kódu a napíše opravy. Optimalizujeme jedinou věc: kvalitu patchů, které dostanete za každý dolar.</p>
+          <p class="section-subtitle">BudgetScan najde bezpečnostní chyby ve vašem kódu a pomůže z nich udělat čisté opravy. Optimalizujeme jedinou věc: ověřený přínos za jednotku výpočetního rozpočtu.</p>
         </div>
 
         <div class="features-grid">
           <div class="feature-card">
             <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
             <h3>Víc za každý dolar</h3>
-            <p>Nastavte rozpočet revize. Práci naplánujeme tak, aby z něj vzešlo co nejvíc ověřených nálezů, a limit nepřekročíme.</p>
+            <p>Nastavte strop rozpočtu revize. Práci naplánujeme tak, aby z něj vzešlo co nejvíc ověřených nálezů, a limit nepřekročíme.</p>
           </div>
           <div class="feature-card">
             <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg></span>
@@ -97,12 +98,12 @@
           <div class="feature-card">
             <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.300a1 1 0 0 0 0 1.400l1.6 1.600a1 1 0 0 0 1.4 0l3.8-3.800a6 6 0 0 1-7.9 7.900l-6.9 6.900a2.1 2.1 0 0 1-3-3l6.9-6.900a6 6 0 0 1 7.9-7.900z"/></svg></span>
             <h3>Opravy, nejen nálezy</h3>
-            <p>Ke každému nálezu dostanete návrh opravy. Pokud chcete, ručně ho ověříme a pošleme vám otestovaný patch.</p>
+            <p>Nálezy obsahují konkrétní návrh opravy; na přání je ručně ověříme a pošleme vám otestovaný patch.</p>
           </div>
           <div class="feature-card">
             <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6M12 19h8"/></svg></span>
-            <h3>Běží po vašem</h3>
-            <p>Příkazová řádka, GitHub Action nebo desktopová aplikace. Vyberte si, co sedí vašemu týmu.</p>
+            <h3>Podle vašeho workflow</h3>
+            <p>Příkazová řádka už dnes, integrace pro GitLab CI a GitHub Actions v předběžném přístupu. Vyberte si, co sedí vašemu týmu.</p>
           </div>
           <div class="feature-card">
             <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
@@ -111,8 +112,8 @@
           </div>
           <div class="feature-card">
             <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01"/></svg></span>
-            <h3>Na vašich serverech</h3>
-            <p>Provozujte ho na vlastní infrastruktuře s vlastním modelem, takže váš kód neopustí vaši síť.</p>
+            <h3>Vlastní servery, nebo EU bez ukládání</h3>
+            <p>Spouštějte proti vlastnímu endpointu modelu, aby kód neopustil vaši síť, nebo na hostované EU inferenci v Praze bez ukládání dat.</p>
           </div>
         </div>
       </div>
@@ -125,6 +126,8 @@
         </div>
 
         <ul class="chips">
+          <li class="chips-label">S případovou studií:</li>
+          <li><a href="stories/vectorcraft-crafted-file-dos/">VectorCraft</a></li>
           <li><a href="stories/tmux-copy-mode-null-dereference/">tmux</a></li>
           <li><a href="stories/dnsmasq-slaac-stale-hostname/">dnsmasq</a></li>
           <li><a href="stories/proftpd-mod-sftp-pam-response-index/">ProFTPD</a></li>
@@ -135,8 +138,8 @@
           <li><a href="stories/mise-aqua-template-unterminated-string/">mise</a></li>
           <li><a href="stories/orca-ssh-identity-file-read/">Orca</a></li>
           <li><a href="stories/yopass-oidc-email-verified/">Yopass</a></li>
-          <li><a href="stories/vectorcraft-crafted-file-dos/">VectorCraft</a></li>
           <li><a href="stories/ai-job-search-robots-and-gitignore-guards/">ai-job-search</a></li>
+          <li class="chips-label">Další opravy v upstreamu:</li>
           <li><a href="https://github.com/curl/curl/commit/705b02e4160bead0f274791bc446fae5d2b2b717" target="_blank" rel="noopener">curl</a></li>
           <li><a href="https://github.com/ghostty-org/ghostty/pull/14595" target="_blank" rel="noopener">ghostty</a></li>
           <li><a href="https://github.com/nextcloud/news/pull/3953" target="_blank" rel="noopener">Nextcloud News</a></li>
@@ -182,7 +185,7 @@
     <section class="section" id="contact">
       <div class="container contact">
         <h2>Ozvěte se nám</h2>
-        <p>Napište, co byste chtěli zkontrolovat. Zařídíme vám raný přístup, nebo revizi uděláme za vás.</p>
+        <p>Napište, co byste chtěli zkontrolovat. Zařídíme vám předběžný přístup, nebo revizi uděláme za vás.</p>
         <a href="mailto:dev@ehlas.cz,safeAIwork@gmail.com?subject=BudgetScan" class="btn btn-primary btn-lg">Napsat e-mail</a>
         <ul class="contact-mails">
           <li><a href="mailto:dev@ehlas.cz">dev@ehlas.cz</a></li>
@@ -195,9 +198,10 @@
 
   <footer class="footer">
     <div class="container footer-bottom">
-      <p>&copy; 2026 BudgetScan.</p>
+      <p>&copy; 2026 BudgetScan. Postaveno na open-source <a href="https://github.com/weareaisle/nano-analyzer" target="_blank" rel="noopener">nano-analyzer</a> od AISLE (Apache-2.0); nezávislý projekt, nejsme s AISLE propojeni.</p>
       <nav class="footer-nav" aria-label="Patička">
         <a href="stories/">Novinky</a>
+        <a href="privacy/">Soukromí</a>
         <a href="#contact">Kontakt</a>
       </nav>
     </div>

@@ -17,7 +17,7 @@
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#0b0b0d">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L3 7V12C3 17.52 6.84 22.48 12 24C17.16 22.48 21 17.52 21 12V7L12 2Z' fill='%236366f1' fill-opacity='.35' stroke='%236366f1' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L3 7V12C3 17.52 6.84 22.48 12 24C17.16 22.48 21 17.52 21 12V7L12 2Z' fill='%239aa8ff' fill-opacity='.35' stroke='%239aa8ff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
 
 
   <!-- Stylesheet -->
@@ -35,8 +35,8 @@
         <a href="../../stories/" aria-current="page">Updates</a>
       </nav>
       <div class="nav-actions">
-        <a href="../../cz/stories/vectorcraft-crafted-file-dos/" class="lang-btn" lang="cs" hreflang="cs" aria-label="Česká verze">CZ</a>
-        <a href="../../#contact" class="btn btn-primary">Contact us</a>
+        <a href="../../cz/stories/vectorcraft-crafted-file-dos/" class="lang-btn" lang="cs" hreflang="cs" aria-label="CZ — Česká verze">CZ</a>
+        <a href="../../#contact" class="btn btn-nav">Contact us</a>
       </div>
     </div>
   </header>
@@ -47,7 +47,6 @@
       <h1>VectorCraft: a file under 1&#160;KB could take the app down</h1>
       <p><a href="https://github.com/storytold/vectorcraft" target="_blank" rel="noopener">VectorCraft</a> is an open-source vector art tool written from scratch in Rust, with about 12,000 stars on GitHub. It runs on the desktop and in the browser, and it can also be driven from a command line, over MCP and through a control channel. A scan of its tree on 12 Oct 2026 flagged places where numbers read from a document drove memory use or loops without a limit. Most of the scan&rsquo;s leads did not hold up when we checked them by hand; five did. Our colleague Matej Vrzala (<code class="code-tag">Matoo125</code>) turned each into a pull request with a regression test. The maintainers merged all five on 19 and 20 Oct, and they shipped in v0.15.0 on 22 Oct.</p>
       <div class="maintainer-quote">
-        <span>💬</span>
         <em>&ldquo;Thanks @Matoo125, merged: a good catch, since a tiny file could take the app down.&rdquo;</em>
         <span class="author-tag">&mdash; BFlat (<code class="code-tag">bflatastic</code>), VectorCraft maintainer, on #3163</span>
       </div>
@@ -99,9 +98,10 @@
 
   <footer class="footer">
     <div class="container footer-bottom">
-      <p>&copy; 2026 BudgetScan.</p>
+      <p>&copy; 2026 BudgetScan. Built on AISLE&rsquo;s open-source <a href="https://github.com/weareaisle/nano-analyzer" target="_blank" rel="noopener">nano-analyzer</a> (Apache-2.0); independent project, not affiliated with AISLE.</p>
       <nav class="footer-nav" aria-label="Footer">
         <a href="../../stories/">Updates</a>
+        <a href="../../privacy/">Privacy</a>
         <a href="../../#contact">Contact</a>
       </nav>
     </div>

@@ -17,7 +17,7 @@
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#0b0b0d">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L3 7V12C3 17.52 6.84 22.48 12 24C17.16 22.48 21 17.52 21 12V7L12 2Z' fill='%236366f1' fill-opacity='.35' stroke='%236366f1' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L3 7V12C3 17.52 6.84 22.48 12 24C17.16 22.48 21 17.52 21 12V7L12 2Z' fill='%239aa8ff' fill-opacity='.35' stroke='%239aa8ff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -31,8 +31,8 @@
         <a href="stories/">Updates</a>
       </nav>
       <div class="nav-actions">
-        <a href="cz/" class="lang-btn" lang="cs" hreflang="cs" aria-label="Česká verze">CZ</a>
-        <a href="#contact" class="btn btn-primary">Contact us</a>
+        <a href="cz/" class="lang-btn" lang="cs" hreflang="cs" aria-label="CZ — Česká verze">CZ</a>
+        <a href="#contact" class="btn btn-nav">Contact us</a>
       </div>
     </div>
   </header>
@@ -42,6 +42,7 @@
       <div class="container hero-container">
         <span class="eyebrow"><span class="pulse-dot"></span>Early access</span>
         <h1 class="hero-title">We scan codebases for security bugs.</h1>
+        <p class="hero-subtitle">Budget-governed code reviews with a cost and time cap you set &mdash; every finding is cross-examined before you see it.</p>
         <div class="hero-cta-group">
           <a href="#fixes" class="btn btn-primary btn-lg">See the fixes</a>
           <a href="stories/patch-all-the-software/" class="btn btn-outline btn-lg">Patch All the Software: open call</a>
@@ -66,11 +67,11 @@
             <li><strong>Analyse</strong>Your code is mapped and the review is planned to fit your budget.</li>
             <li><strong>Review</strong>Each file is read with its security context and searched for candidate bugs.</li>
             <li><strong>Verify</strong>Skeptical reviewers try to disprove each candidate; an arbiter settles split votes.</li>
-            <li><strong>Report</strong>You get the findings that held up, with fixes, what was covered and what it cost.</li>
+            <li><strong>Report</strong>You get the findings that held up, with remediation guidance, what was covered and what it cost.</li>
           </ol>
           <figure class="diagram">
-            <a href="img/aisle-nano-analyzer.png" target="_blank" rel="noopener"><img src="img/aisle-nano-analyzer.png" width="1574" height="1072" loading="lazy" alt="Pipeline diagram: a source file passes through context generation, vulnerability detection, skeptical triage rounds and an arbiter, leaving one valid finding."></a>
-            <figcaption>Review pipeline. Diagram by AISLE. Click to enlarge.</figcaption>
+            <a href="img/aisle-nano-analyzer.png" target="_blank" rel="noopener"><img src="img/aisle-nano-analyzer.png" width="1574" height="1070" loading="lazy" alt="Pipeline diagram: a source file passes through context generation, vulnerability detection, skeptical triage rounds and an arbiter, leaving one valid finding."></a>
+            <figcaption>Review pipeline. Diagram by AISLE. Click to open full size.</figcaption>
           </figure>
         </div>
       </div>
@@ -80,14 +81,14 @@
       <div class="container">
         <div class="section-header">
           <h2 class="section-title">What it does</h2>
-          <p class="section-subtitle">BudgetScan finds security bugs in your code and writes the fixes. We optimise for one thing: the quality of the patches you get per dollar.</p>
+          <p class="section-subtitle">BudgetScan finds security bugs in your code and helps turn them into clean fixes. We optimise for one thing: verified signal per unit of compute budget.</p>
         </div>
 
         <div class="features-grid">
           <div class="feature-card">
             <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
             <h3>More per dollar</h3>
-            <p>Set a budget for a review. The work is planned to get the most verified findings out of it, and stays under your cap.</p>
+            <p>Set a budget cap for a review. The work is planned to get the most verified findings out of it, and stays under your limit.</p>
           </div>
           <div class="feature-card">
             <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg></span>
@@ -97,12 +98,12 @@
           <div class="feature-card">
             <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.300a1 1 0 0 0 0 1.400l1.6 1.600a1 1 0 0 0 1.4 0l3.8-3.800a6 6 0 0 1-7.9 7.900l-6.9 6.900a2.1 2.1 0 0 1-3-3l6.9-6.900a6 6 0 0 1 7.9-7.900z"/></svg></span>
             <h3>Fixes, not just findings</h3>
-            <p>A finding comes with a proposed fix. If you want, we check it by hand and send you a tested patch.</p>
+            <p>Findings come with concrete remediation guidance, and on request we verify them by hand and send you a tested patch.</p>
           </div>
           <div class="feature-card">
             <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6M12 19h8"/></svg></span>
             <h3>Runs your way</h3>
-            <p>Command line, GitHub Action or desktop app. Use whichever fits how your team works.</p>
+            <p>Command line today, with GitLab CI and GitHub Actions integrations in early access. Use whichever fits how your team works.</p>
           </div>
           <div class="feature-card">
             <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
@@ -111,8 +112,8 @@
           </div>
           <div class="feature-card">
             <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01"/></svg></span>
-            <h3>On your servers</h3>
-            <p>Run it on your own infrastructure against your own model endpoint, so your code never leaves your network.</p>
+            <h3>Your servers, or EU zero-retention</h3>
+            <p>Run against your own model endpoint so code never leaves your network, or use hosted EU inference (Prague, zero data retention).</p>
           </div>
         </div>
       </div>
@@ -125,6 +126,8 @@
         </div>
 
         <ul class="chips">
+          <li class="chips-label">With a case study:</li>
+          <li><a href="stories/vectorcraft-crafted-file-dos/">VectorCraft</a></li>
           <li><a href="stories/tmux-copy-mode-null-dereference/">tmux</a></li>
           <li><a href="stories/dnsmasq-slaac-stale-hostname/">dnsmasq</a></li>
           <li><a href="stories/proftpd-mod-sftp-pam-response-index/">ProFTPD</a></li>
@@ -135,8 +138,8 @@
           <li><a href="stories/mise-aqua-template-unterminated-string/">mise</a></li>
           <li><a href="stories/orca-ssh-identity-file-read/">Orca</a></li>
           <li><a href="stories/yopass-oidc-email-verified/">Yopass</a></li>
-          <li><a href="stories/vectorcraft-crafted-file-dos/">VectorCraft</a></li>
           <li><a href="stories/ai-job-search-robots-and-gitignore-guards/">ai-job-search</a></li>
+          <li class="chips-label">Also fixed upstream:</li>
           <li><a href="https://github.com/curl/curl/commit/705b02e4160bead0f274791bc446fae5d2b2b717" target="_blank" rel="noopener">curl</a></li>
           <li><a href="https://github.com/ghostty-org/ghostty/pull/14595" target="_blank" rel="noopener">ghostty</a></li>
           <li><a href="https://github.com/nextcloud/news/pull/3953" target="_blank" rel="noopener">Nextcloud News</a></li>
@@ -195,9 +198,10 @@
 
   <footer class="footer">
     <div class="container footer-bottom">
-      <p>&copy; 2026 BudgetScan.</p>
+      <p>&copy; 2026 BudgetScan. Built on AISLE&rsquo;s open-source <a href="https://github.com/weareaisle/nano-analyzer" target="_blank" rel="noopener">nano-analyzer</a> (Apache-2.0); independent project, not affiliated with AISLE.</p>
       <nav class="footer-nav" aria-label="Footer">
         <a href="stories/">Updates</a>
+        <a href="privacy/">Privacy</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>

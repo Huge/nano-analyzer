@@ -17,7 +17,7 @@
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#0b0b0d">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L3 7V12C3 17.52 6.84 22.48 12 24C17.16 22.48 21 17.52 21 12V7L12 2Z' fill='%236366f1' fill-opacity='.35' stroke='%236366f1' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L3 7V12C3 17.52 6.84 22.48 12 24C17.16 22.48 21 17.52 21 12V7L12 2Z' fill='%239aa8ff' fill-opacity='.35' stroke='%239aa8ff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
 
   <!-- Stylesheet & Fonts -->
   <link rel="stylesheet" href="../style.css">
@@ -34,8 +34,8 @@
         <a href="../stories/" aria-current="page">Updates</a>
       </nav>
       <div class="nav-actions">
-        <a href="../cz/stories/" class="lang-btn" lang="cs" hreflang="cs" aria-label="Česká verze">CZ</a>
-        <a href="../#contact" class="btn btn-primary">Contact us</a>
+        <a href="../cz/stories/" class="lang-btn" lang="cs" hreflang="cs" aria-label="CZ — Česká verze">CZ</a>
+        <a href="../#contact" class="btn btn-nav">Contact us</a>
       </div>
     </div>
   </header>
@@ -94,11 +94,30 @@
       </div>
 
       <article class="story-card">
+        <span class="story-badge">Released upstream &bull; October 2026</span>
+        <h3><a href="vectorcraft-crafted-file-dos/">VectorCraft: a file under 1&#160;KB could take the app down</a></h3>
+        <p><a href="https://github.com/storytold/vectorcraft" target="_blank" rel="noopener">VectorCraft</a> is an open-source vector art tool in Rust, with about 12,000 stars. A document could ask for a polygon with four billion sides, a gradient mesh whose size overflowed, or repeats and patterns nested into billions of copies, while the editor&rsquo;s own commands kept the same values within bounds. Matej Vrzala turned five scan findings into pull requests with tests, and the maintainers merged all five within two days.</p>
+        <div class="maintainer-quote">
+          <em>&ldquo;a good catch, since a tiny file could take the app down.&rdquo;</em>
+          <span class="author-tag">&mdash; BFlat (VectorCraft)</span>
+        </div>
+        <ul class="story-timeline">
+          <li><strong>19&#8211;20 Oct 2026.</strong> Pull requests #3163, #3193, #3194, #3223 and #3224 opened and merged.</li>
+          <li><strong>22 Oct.</strong> All five released in v0.15.0.</li>
+        </ul>
+        <ul class="story-links">
+          <li><a href="vectorcraft-crafted-file-dos/"><strong>Read the full story &rarr;</strong></a></li>
+          <li><a href="https://github.com/storytold/vectorcraft/pull/3163" target="_blank" rel="noopener">Pull request #3163</a></li>
+          <li><a href="https://github.com/storytold/vectorcraft/releases/tag/v0.15.0" target="_blank" rel="noopener">Release v0.15.0</a></li>
+        </ul>
+        <p class="story-caveat"><strong>How to read this.</strong> Each bug needs someone to open or export a crafted file, and the worst outcome is a crash or hang with lost unsaved work: availability fixes, not code execution. The full story explains why that still matters once scripts and agents open files for you. Findings are leads for people, not verdicts.</p>
+      </article>
+
+      <article class="story-card">
         <span class="story-badge">Fixed upstream &bull; October 2026</span>
         <h3><a href="ai-job-search-robots-and-gitignore-guards/">ai-job-search: a slow robots.txt rule, a loose curl call and a gitignore guard git disagreed with</a></h3>
         <p><a href="https://github.com/ai-job-search-dev/ai-job-search" target="_blank" rel="noopener">ai-job-search</a> is a job-application framework built on Claude Code, with about 67,000 stars. A robots.txt rule could send its wildcard matcher into exponential time, its robots check handed curl any URL scheme, and its personal-data guard stripped whitespace that git treats as part of a <code class="code-tag">.gitignore</code> pattern. Maintainer Mads Lorentzen confirmed all three of our private reports and fixed them the same day, using our linear matcher for the first.</p>
         <div class="maintainer-quote">
-          <span>💬</span>
           <em>&ldquo;catching exactly that is the guard&rsquo;s job.&rdquo;</em>
           <span class="author-tag">&mdash; Mads Lorentzen (ai-job-search)</span>
         </div>
@@ -119,7 +138,6 @@
         <h3><a href="oauth2-ruby-credential-leaks/">oauth2 for Ruby: secrets followed redirects and leaked into errors</a></h3>
         <p><a href="https://github.com/ruby-oauth/oauth2" target="_blank" rel="noopener">oauth2</a> is the Ruby OAuth&#160;2.0 client gem behind <code class="code-tag">omniauth-oauth2</code>, with over 280 million downloads. A cross-origin redirect replayed the token request body, with the authorization code and possibly the client secret, to the new host, and a response without a token was dumped whole into the error message. Maintainer Peter Boling merged both our fixes, hardened them and released them the same day.</p>
         <div class="maintainer-quote">
-          <span>💬</span>
           <em>&ldquo;This is pretty good.&rdquo;</em>
           <span class="author-tag">&mdash; Peter Boling (oauth2)</span>
         </div>
@@ -141,7 +159,6 @@
         <h3><a href="orca-ssh-identity-file-read/">Orca: reading an SSH identity file could freeze the app</a></h3>
         <p><a href="https://orca.dev/" target="_blank" rel="noopener">Orca</a> is a desktop app for running a fleet of coding agents. It read SSH keys from <code class="code-tag">IdentityFile</code> paths with no check on file type or size, so a path pointing to a named pipe froze the app and a huge file was loaded whole. Maintainer Neil built a broader fix on our pull request, kept our tests and credited us as co-author.</p>
         <div class="maintainer-quote">
-          <span>💬</span>
           <em>&ldquo;Thanks a lot for finding this, @Huge, and for the clear write-up and fix.&rdquo;</em>
           <span class="author-tag">&mdash; Neil (Orca)</span>
         </div>
@@ -163,7 +180,6 @@
         <h3><a href="mise-aqua-template-unterminated-string/">mise: unterminated string in an aqua template hung the lexer</a></h3>
         <p><a href="https://mise.jdx.dev/" target="_blank" rel="noopener">mise</a> manages versions of developer tools and installs many of them from aqua registry entries. Its template lexer looped forever on a string literal without a closing quote, so a broken registry template hung mise instead of failing. Maintainer Jeff Dickey added tests to our fix and merged it the same day; it shipped in v2026.10.17.</p>
         <div class="maintainer-quote">
-          <span>💬</span>
           <em>&ldquo;An aqua registry template with an unterminated string literal now fails with an "unterminated string literal" error instead of hanging.&rdquo;</em>
           <span class="author-tag">&mdash; mise v2026.10.17 release notes</span>
         </div>
@@ -184,7 +200,6 @@
         <h3><a href="kdeconnect-bluetooth-packet-size/">KDE Connect: unbounded Bluetooth packet buffer on Android</a></h3>
         <p><a href="https://kdeconnect.kde.org/" target="_blank" rel="noopener">KDE Connect</a> links phones with desktops to share notifications, files and the clipboard. Its Android Bluetooth backend buffered incoming packets with no size limit, so a paired device that never sent a line terminator could make the app run out of memory. Bluetooth support is an opt-in beta. Creator and maintainer Albert Vaca Cintora merged our fix, which reuses the 32&#160;MB limit the LAN backend already had.</p>
         <div class="maintainer-quote">
-          <span>💬</span>
           <em>&ldquo;Thanks for catching this!&rdquo;</em>
           <span class="author-tag">&mdash; Albert Vaca Cintora (KDE Connect)</span>
         </div>
@@ -206,7 +221,6 @@
         <h3><a href="proftpd-mod-sftp-pam-response-index/">ProFTPD: keyboard-interactive answers matched to the wrong PAM prompts</a></h3>
         <p><a href="https://github.com/proftpd/proftpd" target="_blank" rel="noopener">ProFTPD</a> is a widely deployed FTP and SFTP server. Its <code class="code-tag">mod_sftp_pam</code> module matched keyboard-interactive answers to PAM prompts by the wrong index. When a PAM module sent an info message before a prompt, as pam-krb5 does during a password change, login failed or the session process read past the end of the answers array. Maintainer TJ Saunders merged our fix.</p>
         <div class="maintainer-quote">
-          <span>💬</span>
           <em>&ldquo;I'll be merging this shortly.  Thanks for the patch/fix!&rdquo;</em>
           <span class="author-tag">&mdash; TJ Saunders (ProFTPD)</span>
         </div>
@@ -228,7 +242,6 @@
         <h3><a href="windmill-s3-ai-attachment-size-limit/">Windmill: unbounded S3 downloads for AI attachments</a></h3>
         <p><a href="https://github.com/windmill-labs/windmill" target="_blank" rel="noopener">Windmill</a> is an open-source platform for scripts, workflows and internal tools. When an AI step referenced an S3 object, Windmill downloaded the whole object and base64-encoded it with no size limit, so one large object could exhaust a worker&rsquo;s memory. Our size check came too late; maintainer Ruben Fiszel replaced it with a bounded download.</p>
         <div class="maintainer-quote">
-          <span>💬</span>
           <em>&ldquo;With the check here, a 2 GB object still gets fully buffered before the 30 MiB check runs, so it can still cause the OOM this aims to prevent.&rdquo;</em>
           <span class="author-tag">&mdash; Ruben Fiszel (Windmill)</span>
         </div>
@@ -251,7 +264,6 @@
         <h3><a href="himalaya-terminal-injection-sanitization/">Himalaya: terminal escape injection and BiDi spoofing defense in Rust email tables</a></h3>
         <p><a href="https://github.com/pimalaya/himalaya" target="_blank" rel="noopener">Himalaya</a> is a popular CLI email client written in Rust. BudgetScan flagged that message metadata (subjects, sender names, attachment filenames) was printed into terminal tables without escaping control characters. An attacker could craft emails with OSC 52 sequences to silently overwrite the user's clipboard, manipulate terminal output, or use Unicode BiDi overrides to disguise executable attachments. Maintainer Clément Douin extracted our sanitization into the shared <code class="code-tag">pimalaya-cli</code> library with co-authorship credit, so its sister CLI tools can adopt it too.</p>
         <div class="maintainer-quote">
-          <span>💬</span>
           <em>&ldquo;Thanks for the report and the clear write-up, the problem is real. Since cardamum and calendula share the same tables, I moved the function into pimalaya-cli and credited you as co-author.&rdquo;</em>
           <span class="author-tag">&mdash; Clément Douin (Himalaya)</span>
         </div>
@@ -276,7 +288,6 @@
         <h3><a href="tmux-copy-mode-null-dereference/">tmux: server crash on copy-mode -S without attached client</a></h3>
         <p><a href="https://github.com/tmux/tmux" target="_blank" rel="noopener">tmux</a> is the ubiquitous terminal multiplexer. When executing its <code class="code-tag">copy-mode -S</code> handler without an attached client (such as from a hook or background server queue), tmux dereferenced a NULL client pointer, crashing that tmux server with <code class="code-tag">SIGSEGV</code> and ending all of its sessions. Creator and lead maintainer Nicholas Marriott accepted our report and applied the fix to OpenBSD CVS.</p>
         <div class="maintainer-quote">
-          <span>💬</span>
           <em>&ldquo;Applied to OpenBSD now, will be in GitHub later. Thanks!&rdquo;</em>
           <span class="author-tag">&mdash; Nicholas Marriott (tmux / OpenBSD)</span>
         </div>
@@ -299,7 +310,6 @@
         <h3><a href="dnsmasq-slaac-stale-hostname/">dnsmasq: stale SLAAC name records after a DHCP lease loses its hostname</a></h3>
         <p><a href="https://thekelleys.org.uk/dnsmasq/doc.html" target="_blank" rel="noopener">dnsmasq</a> is the DNS and DHCP server built into many routers and Linux systems. A DHCP lease that lost its hostname kept its SLAAC name records, so a later ICMPv6 reply handed a NULL hostname to a log call. We mailed a patch for the log line; author Simon Kelley fixed the underlying stale records instead and credited Martin Vlach in the commit. A second patch from the same scan was applied too.</p>
         <div class="maintainer-quote">
-          <span>💬</span>
           <em>&ldquo;This is definitely a real problem&rdquo;</em>
           <span class="author-tag">&mdash; Simon Kelley (dnsmasq)</span>
         </div>
@@ -336,7 +346,7 @@
         <p class="story-caveat"><strong>How to read this.</strong> Thanks to Johan Haals for the quick, careful handling. The scanner found the problem and a human maintainer decided how to fix it safely, which is how we want it to work: findings are leads for people, not verdicts. It is one data point, not a benchmark. We will publish measured results once we have them.</p>
       </article>
 
-      <div class="contact" style="margin-top: 56px;">
+      <div class="contact contact-spaced">
         <h2>Want this for your code?</h2>
         <p>Tell us what you would like scanned. We can set you up with early access, or do the review for you.</p>
         <a href="../#contact" class="btn btn-primary btn-lg">Contact us</a>
@@ -347,9 +357,10 @@
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer-bottom">
-      <p>&copy; 2026 BudgetScan.</p>
+      <p>&copy; 2026 BudgetScan. Built on AISLE&rsquo;s open-source <a href="https://github.com/weareaisle/nano-analyzer" target="_blank" rel="noopener">nano-analyzer</a> (Apache-2.0); independent project, not affiliated with AISLE.</p>
       <nav class="footer-nav" aria-label="Footer">
         <a href="../stories/">Updates</a>
+        <a href="../privacy/">Privacy</a>
         <a href="../#contact">Contact</a>
       </nav>
     </div>
