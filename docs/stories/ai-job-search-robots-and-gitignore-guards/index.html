@@ -43,7 +43,7 @@
 
   <main class="doc">
     <div class="container doc-container">
-      <p><span class="tag-status tag-available">Fixed upstream 27 Oct 2026</span> &nbsp;Three privately reported fixes in ai-job-search</p>
+      <p><span class="tag-status tag-available">Released in v1.7.4, 2 Nov 2026</span> &nbsp;Three privately reported fixes in ai-job-search</p>
       <h1>ai-job-search: a slow robots.txt rule, a loose curl call and a gitignore guard git disagreed with</h1>
       <p><a href="https://github.com/ai-job-search-dev/ai-job-search" target="_blank" rel="noopener">ai-job-search</a> is a job-application framework built on Claude Code: it evaluates postings, tailors CVs and writes cover letters, and users fork it and keep their own data in it. It has about 67,000 stars and 21,000 forks on GitHub. A scan of the tree on 19 Oct 2026 flagged three issues in its helper tools, and we reported each one privately through GitHub with a proof of concept and a proposed fix. Maintainer Mads Lorentzen (<code class="code-tag">MadsLorentzen</code>) confirmed all three on 27 Oct, rated them lower than we had, and fixed them on <code class="code-tag">master</code> the same day, crediting us in the commit messages. The ReDoS fix is the matcher we proposed.</p>
 
@@ -72,7 +72,9 @@ return len(pattern) if re.match(rx, path) else -1</code></pre>
       <h2 id="timeline">Timeline</h2>
       <ul class="story-timeline">
         <li><strong>19 Oct 2026.</strong> A scan of the tree at commit <code class="code-tag">9c802a4</code> flagged the three issues; proof-of-concept tests reproduced each one, and we reported them through GitHub private vulnerability reporting, as the project&rsquo;s <code class="code-tag">SECURITY.md</code> asks.</li>
-        <li><strong>27 Oct.</strong> Mads Lorentzen confirmed all three in the advisories and merged the fixes the same day: <a href="https://github.com/ai-job-search-dev/ai-job-search/pull/779" target="_blank" rel="noopener">pull request #779</a> for <code class="code-tag">robots_check.py</code> and <a href="https://github.com/ai-job-search-dev/ai-job-search/commit/0bcfd75e6" target="_blank" rel="noopener">commit 0bcfd75</a> for the guard. Both commit messages credit our reports, and the release is planned as v1.7.4.</li>
+        <li><strong>27 Oct.</strong> Mads Lorentzen confirmed all three in the advisories and merged the fixes the same day: <a href="https://github.com/ai-job-search-dev/ai-job-search/pull/779" target="_blank" rel="noopener">pull request #779</a> for <code class="code-tag">robots_check.py</code> and <a href="https://github.com/ai-job-search-dev/ai-job-search/commit/0bcfd75e6" target="_blank" rel="noopener">commit 0bcfd75</a> for the guard. Both commit messages credit our reports.</li>
+        <li><strong>2 Nov.</strong> The fixes shipped in <a href="https://github.com/ai-job-search-dev/ai-job-search/releases/tag/v1.7.4" target="_blank" rel="noopener">v1.7.4</a>.</li>
+        <li><strong>30 Nov.</strong> The three advisories were published, crediting us as reporter. The same scan&rsquo;s two other reports, <a href="https://github.com/ai-job-search-dev/ai-job-search/security/advisories/GHSA-wq7j-x5jq-pjrw" target="_blank" rel="noopener">GHSA-wq7j-x5jq-pjrw</a> (lifecycle scripts in portal workspaces, published 21 Nov) and <a href="https://github.com/ai-job-search-dev/ai-job-search/security/advisories/GHSA-cqcv-crx7-x7q7" target="_blank" rel="noopener">GHSA-cqcv-crx7-x7q7</a> (unchecked <code class="code-tag">settings.json</code> keys), were fixed in commit 0bcfd75 as well and are public too.</li>
       </ul>
 
       <h2 id="takeaway">How to read this</h2>
@@ -83,6 +85,7 @@ return len(pattern) if re.match(rx, path) else -1</code></pre>
         <li><a href="https://github.com/ai-job-search-dev/ai-job-search/pull/779" target="_blank" rel="noopener">Pull request #779: linear wildcard matching and http(s)-only curl in robots_check.py</a></li>
         <li><a href="https://github.com/ai-job-search-dev/ai-job-search/commit/0bcfd75e6" target="_blank" rel="noopener">Commit 0bcfd75: read .gitignore like git</a></li>
         <li><a href="https://github.com/ai-job-search-dev/ai-job-search/security/advisories/GHSA-xhqf-8q8x-4jwm" target="_blank" rel="noopener">GHSA-xhqf-8q8x-4jwm</a>, <a href="https://github.com/ai-job-search-dev/ai-job-search/security/advisories/GHSA-h8vc-753p-wpmh" target="_blank" rel="noopener">GHSA-h8vc-753p-wpmh</a> and <a href="https://github.com/ai-job-search-dev/ai-job-search/security/advisories/GHSA-rv99-7xf2-8f4p" target="_blank" rel="noopener">GHSA-rv99-7xf2-8f4p</a></li>
+        <li><a href="https://github.com/ai-job-search-dev/ai-job-search/releases/tag/v1.7.4" target="_blank" rel="noopener">ai-job-search v1.7.4</a></li>
         <li><a href="https://github.com/ai-job-search-dev/ai-job-search/blob/master/SECURITY.md" target="_blank" rel="noopener">ai-job-search SECURITY.md</a></li>
       </ul>
       <p><a href="../">&larr; Back to Updates</a></p>

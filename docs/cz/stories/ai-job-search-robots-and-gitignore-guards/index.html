@@ -43,7 +43,7 @@
 
   <main class="doc">
     <div class="container doc-container">
-      <p><span class="tag-status tag-available">Opraveno v upstreamu 27. 10. 2026</span> &nbsp;Tři neveřejně nahlášené opravy v ai-job-search</p>
+      <p><span class="tag-status tag-available">Vydáno ve v1.7.4, 2. 11. 2026</span> &nbsp;Tři neveřejně nahlášené opravy v ai-job-search</p>
       <h1>ai-job-search: pomalé pravidlo v robots.txt, volné volání curl a gitignore guard, se kterým git nesouhlasil</h1>
       <p><a href="https://github.com/ai-job-search-dev/ai-job-search" target="_blank" rel="noopener">ai-job-search</a> je framework pro hledání práce postavený na Claude Code: hodnotí inzeráty, upravuje životopisy a píše motivační dopisy. Uživatelé si ho forkují a ukládají do něj vlastní data. Na GitHubu má asi 67 000 hvězd a 21 000 forků. Sken stromu z 19. 10. 2026 označil tři problémy v jeho pomocných nástrojích a každý jsme neveřejně nahlásili přes GitHub s proof of conceptem a návrhem opravy. Správce Mads Lorentzen (<code class="code-tag">MadsLorentzen</code>) všechny tři 27. 10. potvrdil, ohodnotil je níž než my a týž den je opravil v <code class="code-tag">master</code>; v commitech uvádí nás jako zdroj hlášení. Oprava ReDoS je náš navržený matcher.</p>
 
@@ -72,7 +72,9 @@ return len(pattern) if re.match(rx, path) else -1</code></pre>
       <h2 id="timeline">Časová osa</h2>
       <ul class="story-timeline">
         <li><strong>19. 10. 2026.</strong> Sken stromu v commitu <code class="code-tag">9c802a4</code> označil tři problémy; proof-of-concept testy potvrdily každý z nich a nahlásili jsme je přes neveřejné hlášení zranitelností na GitHubu, jak žádá <code class="code-tag">SECURITY.md</code> projektu.</li>
-        <li><strong>27. 10.</strong> Mads Lorentzen všechny tři v advisories potvrdil a týž den začlenil opravy: <a href="https://github.com/ai-job-search-dev/ai-job-search/pull/779" target="_blank" rel="noopener">pull request #779</a> pro <code class="code-tag">robots_check.py</code> a <a href="https://github.com/ai-job-search-dev/ai-job-search/commit/0bcfd75e6" target="_blank" rel="noopener">commit 0bcfd75</a> pro guard. Oba commity uvádějí naše hlášení a vydání je plánované jako v1.7.4.</li>
+        <li><strong>27. 10.</strong> Mads Lorentzen všechny tři v advisories potvrdil a týž den začlenil opravy: <a href="https://github.com/ai-job-search-dev/ai-job-search/pull/779" target="_blank" rel="noopener">pull request #779</a> pro <code class="code-tag">robots_check.py</code> a <a href="https://github.com/ai-job-search-dev/ai-job-search/commit/0bcfd75e6" target="_blank" rel="noopener">commit 0bcfd75</a> pro guard. Oba commity uvádějí naše hlášení.</li>
+        <li><strong>2. 11.</strong> Opravy vyšly ve <a href="https://github.com/ai-job-search-dev/ai-job-search/releases/tag/v1.7.4" target="_blank" rel="noopener">v1.7.4</a>.</li>
+        <li><strong>30. 11.</strong> Všechny tři advisories byly zveřejněny a uvádějí nás jako autory hlášení. Další dvě hlášení ze stejného skenu, <a href="https://github.com/ai-job-search-dev/ai-job-search/security/advisories/GHSA-wq7j-x5jq-pjrw" target="_blank" rel="noopener">GHSA-wq7j-x5jq-pjrw</a> (lifecycle skripty ve workspaces portálů, zveřejněno 21. 11.) a <a href="https://github.com/ai-job-search-dev/ai-job-search/security/advisories/GHSA-cqcv-crx7-x7q7" target="_blank" rel="noopener">GHSA-cqcv-crx7-x7q7</a> (nekontrolované klíče v <code class="code-tag">settings.json</code>), opravil tentýž commit 0bcfd75 a jsou také veřejná.</li>
       </ul>
 
       <h2 id="takeaway">Jak to číst</h2>
@@ -83,6 +85,7 @@ return len(pattern) if re.match(rx, path) else -1</code></pre>
         <li><a href="https://github.com/ai-job-search-dev/ai-job-search/pull/779" target="_blank" rel="noopener">Pull request #779: lineární porovnávání zástupných znaků a curl jen pro http(s) v robots_check.py</a></li>
         <li><a href="https://github.com/ai-job-search-dev/ai-job-search/commit/0bcfd75e6" target="_blank" rel="noopener">Commit 0bcfd75: čtení .gitignore jako git</a></li>
         <li><a href="https://github.com/ai-job-search-dev/ai-job-search/security/advisories/GHSA-xhqf-8q8x-4jwm" target="_blank" rel="noopener">GHSA-xhqf-8q8x-4jwm</a>, <a href="https://github.com/ai-job-search-dev/ai-job-search/security/advisories/GHSA-h8vc-753p-wpmh" target="_blank" rel="noopener">GHSA-h8vc-753p-wpmh</a> a <a href="https://github.com/ai-job-search-dev/ai-job-search/security/advisories/GHSA-rv99-7xf2-8f4p" target="_blank" rel="noopener">GHSA-rv99-7xf2-8f4p</a></li>
+        <li><a href="https://github.com/ai-job-search-dev/ai-job-search/releases/tag/v1.7.4" target="_blank" rel="noopener">ai-job-search v1.7.4</a></li>
         <li><a href="https://github.com/ai-job-search-dev/ai-job-search/blob/master/SECURITY.md" target="_blank" rel="noopener">SECURITY.md projektu ai-job-search</a></li>
       </ul>
       <p><a href="../">&larr; Zpět na novinky</a></p>
