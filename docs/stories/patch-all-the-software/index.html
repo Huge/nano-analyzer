@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+  <title>Patch All the Software! | BudgetScan</title>
+  <meta name="description" content="Our pro-bono initiative: find security bugs in the open-source software everyone depends on, check every lead by hand, and send maintainers a ready fix, not an alert.">
+  <link rel="canonical" href="https://huge.github.io/nano-analyzer/stories/patch-all-the-software/">
+  <link rel="alternate" hreflang="en" href="https://huge.github.io/nano-analyzer/stories/patch-all-the-software/">
+  <link rel="alternate" hreflang="cs" href="https://huge.github.io/nano-analyzer/cz/stories/patch-all-the-software/">
+  <link rel="alternate" hreflang="x-default" href="https://huge.github.io/nano-analyzer/stories/patch-all-the-software/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BudgetScan">
+  <meta property="og:title" content="Patch All the Software! | BudgetScan">
+  <meta property="og:description" content="A pro-bono initiative by Matej Vrzala &amp; Martin Vlach: checked security fixes for the open-source software everyone depends on, sent upstream as ready patches.">
+  <meta property="og:url" content="https://huge.github.io/nano-analyzer/stories/patch-all-the-software/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#0b0b0d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L3 7V12C3 17.52 6.84 22.48 12 24C17.16 22.48 21 17.52 21 12V7L12 2Z' fill='%239aa8ff' fill-opacity='.35' stroke='%239aa8ff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../../" class="brand-logo">
+        <span class="logo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v5c0 5.5 3.8 10.5 9 12 5.2-1.5 9-6.5 9-12V7z"/><path d="M12 17V8M8.5 11.5 12 8l3.5 3.5"/></svg></span>
+        <span class="brand-name">BudgetScan</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="../../stories/" aria-current="page">Updates</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="../../cz/stories/patch-all-the-software/" class="lang-btn" lang="cs" hreflang="cs" aria-label="CZ — Česká verze">CZ</a>
+        <a href="../../#contact" class="btn btn-nav">Contact us</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc">
+    <div class="container doc-container">
+      <p><span class="tag-status tag-available">Pro-bono initiative</span></p>
+      <h1>Patch All the Software!</h1>
+      <p class="doc-lede">Every widely used open-source project, checked and fixed upstream.</p>
+      <p>The world runs on open-source code maintained by small, stretched teams. AI now makes finding bugs cheap; we want it to make <em>fixing</em> them cheap too. We scan open-source projects <span class="nowrap">pro-bono</span>, a person checks every lead, and the maintainer gets a ready fix, not another report to triage. Twenty-five projects so far. &ldquo;All&rdquo; is a long way off. That&rsquo;s the point.</p>
+      <p class="status-note"><strong>This is a goal, not a claim.</strong> Below we keep apart what we already do, what is planned, and what is still a moonshot. The numbers on this page come from the published <a href="../#fixes">case studies</a> and the upstream pull requests and commits linked below.</p>
+
+      <h2 id="now">Where We Are Today <a class="h-anchor" href="#now" aria-label="Link to section: Where We Are Today">#</a><button type="button" class="h-copy" data-id="now" data-title="Where We Are Today" title="Copy link" aria-label="Copy link to: Where We Are Today"><svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></h2>
+      <p>A small start, all of it verifiable.</p>
+      <ul class="stat-row">
+        <li><strong>25</strong><span>open-source projects merged or adopted our fixes, among them curl, ghostty, tmux and Nextcloud</span></li>
+        <li><strong>50+</strong><span>fixes landed upstream since our first one, in Yopass, in September 2026</span></li>
+        <li><strong>30+</strong><span>more pull and merge requests waiting for maintainer review, on GitHub, GitLab and Codeberg</span></li>
+        <li><strong>$0</strong><span>charged to any maintainer, ever: the open-source work is <span class="nowrap">pro-bono</span></span></li>
+      </ul>
+      <p>Check the numbers: <a href="https://github.com/search?q=author%3AHuge+is%3Apr+is%3Amerged+merged%3A%3E%3D2026-09-01+-user%3AHuge+-user%3Afolovco&amp;type=pullrequests" target="_blank" rel="noopener">merged pull requests on GitHub</a> and <a href="https://github.com/search?q=author%3AHuge+is%3Apr+is%3Aopen+created%3A%3E%3D2026-09-01+-user%3AHuge+-user%3Afolovco&amp;type=pullrequests" target="_blank" rel="noopener">pull requests in review on GitHub</a>. Fixes that landed as commits, by mail or as a maintainer&rsquo;s rewrite are linked from the project list below.</p>
+      <ul class="chips">
+        <li class="chips-label">With a case study:</li>
+        <li><a href="../vectorcraft-crafted-file-dos/">VectorCraft</a></li>
+        <li><a href="../tmux-copy-mode-null-dereference/">tmux</a></li>
+        <li><a href="../dnsmasq-slaac-stale-hostname/">dnsmasq</a></li>
+        <li><a href="../proftpd-mod-sftp-pam-response-index/">ProFTPD</a></li>
+        <li><a href="../kdeconnect-bluetooth-packet-size/">KDE Connect</a></li>
+        <li><a href="../oauth2-ruby-credential-leaks/">oauth2 (Ruby)</a></li>
+        <li><a href="../himalaya-terminal-injection-sanitization/">Himalaya</a></li>
+        <li><a href="../windmill-s3-ai-attachment-size-limit/">Windmill</a></li>
+        <li><a href="../mise-aqua-template-unterminated-string/">mise</a></li>
+        <li><a href="../orca-ssh-identity-file-read/">Orca</a></li>
+        <li><a href="../yopass-oidc-email-verified/">Yopass</a></li>
+        <li><a href="../ai-job-search-robots-and-gitignore-guards/">ai-job-search</a></li>
+        <li class="chips-label">Also fixed upstream:</li>
+        <li><a href="https://github.com/curl/curl/commit/705b02e4160bead0f274791bc446fae5d2b2b717" target="_blank" rel="noopener">curl</a></li>
+        <li><a href="https://github.com/ghostty-org/ghostty/pull/14595" target="_blank" rel="noopener">ghostty</a></li>
+        <li><a href="https://github.com/nextcloud/news/pull/3953" target="_blank" rel="noopener">Nextcloud News</a></li>
+        <li><a href="https://github.com/nextcloud/desktop/pull/10997" target="_blank" rel="noopener">Nextcloud Desktop</a></li>
+        <li><a href="https://github.com/rustic-rs/rustic_core/pull/590" target="_blank" rel="noopener">rustic</a></li>
+        <li><a href="https://github.com/duesee/imap-codec/pull/734" target="_blank" rel="noopener">imap-codec</a></li>
+        <li><a href="https://github.com/celzero/rethink-app/pull/3157" target="_blank" rel="noopener">Rethink DNS</a></li>
+        <li><a href="https://github.com/OpenMontageInc/OpenMontage/pull/711" target="_blank" rel="noopener">OpenMontage</a></li>
+        <li><a href="https://github.com/vtereshkov/umka-lang/pull/626" target="_blank" rel="noopener">Umka</a></li>
+        <li><a href="https://github.com/fork-maintainers/iceraven-browser/pull/1090" target="_blank" rel="noopener">Iceraven</a></li>
+        <li><a href="https://github.com/cjpais/Handy/pull/2199" target="_blank" rel="noopener">Handy</a></li>
+        <li><a href="https://github.com/altfresh/redactor/pull/358" target="_blank" rel="noopener">Redactor</a></li>
+        <li><a href="https://github.com/lukabudik/alza-mcp-community/pull/109" target="_blank" rel="noopener">alza-mcp-community</a></li>
+      </ul>
+
+      <h2 id="how">How a Patch Gets Made <a class="h-anchor" href="#how" aria-label="Link to section: How a Patch Gets Made">#</a><button type="button" class="h-copy" data-id="how" data-title="How a Patch Gets Made" title="Copy link" aria-label="Copy link to: How a Patch Gets Made"><svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></h2>
+      <p>The scanner is cheap and noisy. People and maintainers are not. The process is built around that.</p>
+      <ol>
+        <li><strong>Pick widely used code.</strong> We keep a ranked queue of libraries, frameworks and network daemons that many others depend on, and scan them whenever spare inference capacity is free.</li>
+        <li><strong>Scan and triage.</strong> <a href="../../#how">BudgetScan</a> with multi-round skeptical triage turns a codebase into a short list of leads. Even after triage, most leads are wrong.</li>
+        <li><strong>A person checks every lead.</strong> We read the calling code, try to reproduce the bug and narrow its real reach. Most leads die here, and none of those reach a maintainer.</li>
+        <li><strong>Fix, test, then send.</strong> A survivor goes upstream as a fix, with a regression test where the project has a test suite. Real vulnerabilities go privately, through the project&rsquo;s security policy, before anything is public.</li>
+        <li><strong>The maintainer decides.</strong> Maintainers often find a better fix than ours, as in <a href="../windmill-s3-ai-attachment-size-limit/">Windmill</a> and <a href="../dnsmasq-slaac-stale-hostname/">dnsmasq</a>. We say so in the write-up.</li>
+      </ol>
+
+      <h2 id="principles">Ground Rules <a class="h-anchor" href="#principles" aria-label="Link to section: Ground Rules">#</a><button type="button" class="h-copy" data-id="principles" data-title="Ground Rules" title="Copy link" aria-label="Copy link to: Ground Rules"><svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></h2>
+      <p>&ldquo;All the software&rdquo; only works if maintainers are glad to hear from us.</p>
+      <ul>
+        <li><strong>Maintainer time comes first.</strong> No dumps of scanner output. One checked problem and a patch, with a test where the project has them, written up so it can be reviewed in minutes.</li>
+        <li><strong>Their rules, not ours.</strong> We follow each project&rsquo;s security policy and disclosure process. Projects that do not accept AI-assisted contributions get none from us.</li>
+        <li><strong>Honest severity.</strong> Our triage tends to overstate. Every story says how to read it, and most of our fixes are hardening, not remote exploits.</li>
+      </ul>
+
+      <h2 id="roadmap">From 25 to All <a class="h-anchor" href="#roadmap" aria-label="Link to section: From 25 to All">#</a><button type="button" class="h-copy" data-id="roadmap" data-title="From 25 to All" title="Copy link" aria-label="Copy link to: From 25 to All"><svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></h2>
+      <p>What exists, what we plan, and what we are aiming at.</p>
+      <ul class="road">
+        <li><span class="tag-status tag-available">Now</span><strong>Pro-bono scans and upstream fixes.</strong> Queue-driven scans of open-source projects, hand-checked leads, fixes and private reports sent upstream, and public <a href="../#fixes">case studies</a> for selected fixes.</li>
+        <li><span class="tag-status tag-available">Now</span><strong>Nominate a project.</strong> Maintainers can ask us to look at their project by <a href="mailto:dev@ehlas.cz,safeAIwork@gmail.com?subject=Patch%20All%20the%20Software%3A%20nomination">email</a>. Tell us your disclosure preferences and we will stick to them.</li>
+        <li><span class="tag-status tag-planned">Planned</span><strong>A public ledger.</strong> Every report we send and what became of it: merged, fixed differently, declined, or wrong. Including the misses.</li>
+        <li><span class="tag-status tag-planned">Planned</span><strong>Re-check on every release.</strong> Projects we have patched get a fresh scan of the changed code when they cut a new release, so a fix stays fixed.</li>
+        <li><span class="tag-status tag-moonshot">Moonshot</span><strong>Whole dependency trees.</strong> Not one project at a time, but everything under a typical web app or Linux base system: each widely used package gets a checked pass, every release.</li>
+        <li><span class="tag-status tag-moonshot">Moonshot</span><strong>Cheaper to check than to ignore.</strong> Bring the cost of a careful scan so low that skipping it is the expensive choice, for maintainers and for everyone who ships their code.</li>
+      </ul>
+
+      <h2 id="supporters">Supporters <a class="h-anchor" href="#supporters" aria-label="Link to section: Supporters">#</a><button type="button" class="h-copy" data-id="supporters" data-title="Supporters" title="Copy link" aria-label="Copy link to: Supporters"><svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></h2>
+      <p>People and organizations who support <span class="nowrap">pro-bono</span> scanning of open-source projects with their infrastructure.</p>
+      <div class="supporters-grid">
+        <article class="supporter-card">
+          <div class="supporter-head">
+            <h3 class="supporter-name"><a href="https://koscompute.com/inference/#:~:text=DeepSeek%20V4.1%20Flash%20Uncensored" target="_blank" rel="noopener" aria-describedby="supporter-kosmik-url">Kosmik Compute</a></h3>
+            <span class="supporter-role">Inference sponsor</span>
+          </div>
+          <p>European AI API run from Prague. Has backed BudgetScan since day one with Qwen3.8&#160;27B model capacity for the <span class="nowrap">pro-bono</span> queue, and now also with quantized DeepSeek&#160;V4.1 Flash.</p>
+          <div class="supporter-url"><span id="supporter-kosmik-url">koscompute.com</span> <span aria-hidden="true">&rarr;</span></div>
+        </article>
+        <article class="supporter-card">
+          <div class="supporter-head">
+            <h3 class="supporter-name"><a href="https://cogeanu.com/" target="_blank" rel="noopener" aria-describedby="supporter-cogeanu-url">Marius Cogeanu</a></h3>
+            <span class="supporter-role">Infrastructure sponsor</span>
+          </div>
+          <p>Offensive security and cybersecurity leadership. Sponsors infrastructure capacity that keeps the <span class="nowrap">pro-bono</span> open-source scanning queue moving.</p>
+          <div class="supporter-url"><span id="supporter-cogeanu-url">cogeanu.com</span> <span aria-hidden="true">&rarr;</span></div>
+        </article>
+      </div>
+
+      <h2 id="help">Help Us Patch More <a class="h-anchor" href="#help" aria-label="Link to section: Help Us Patch More">#</a><button type="button" class="h-copy" data-id="help" data-title="Help Us Patch More" title="Copy link" aria-label="Copy link to: Help Us Patch More"><svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></h2>
+      <p>The bottleneck is not finding bugs. It is people to check them and compute to find them.</p>
+      <ul>
+        <li><strong>Maintainers.</strong> Nominate your project, or tell us which parts worry you most. A short threat model makes the scan far more useful.</li>
+        <li><strong>Compute and sponsors.</strong> The queue only moves when spare inference capacity is free. Idle GPUs or API credits turn directly into scanned projects.</li>
+        <li><strong>Security engineers.</strong> Checking leads is where the work is. If you like reading unfamiliar code and proving a bug real or not, we would love the help.</li>
+      </ul>
+      <p><a href="mailto:dev@ehlas.cz,safeAIwork@gmail.com?subject=Patch%20All%20the%20Software" class="btn btn-primary">Get in touch</a></p>
+      <p>Opens your mail app. No mail app? Write to <a href="mailto:dev@ehlas.cz">dev@ehlas.cz</a> and <a href="mailto:safeAIwork@gmail.com">safeAIwork@gmail.com</a>.</p>
+
+      <p><a href="../">&larr; Back to Updates</a></p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 BudgetScan. Built on AISLE&rsquo;s open-source <a href="https://github.com/weareaisle/nano-analyzer" target="_blank" rel="noopener">nano-analyzer</a> (Apache-2.0); independent project, not affiliated with AISLE.</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="../../stories/">Updates</a>
+        <a href="../../privacy/">Privacy</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
+  <script>
+    (function () {
+      var canShare = matchMedia('(pointer: coarse)').matches && !!navigator.share;
+      var status = document.getElementById('copy-status');
+      document.querySelectorAll('.h-copy').forEach(function (b) {
+        if (canShare) {
+          b.setAttribute('aria-label', 'Share link to: ' + b.dataset.title);
+          b.title = 'Share link';
+        }
+        var origTitle = b.title;
+        b.addEventListener('click', function () {
+          var url = location.href.split('#')[0] + '#' + b.dataset.id;
+          function say(msg) {
+            b.title = msg;
+            if (status) status.textContent = msg;
+            clearTimeout(b._t);
+            b._t = setTimeout(function () {
+              delete b.dataset.done;
+              b.title = origTitle;
+              if (status) status.textContent = '';
+            }, 3500);
+          }
+          function done() { b.dataset.done = ''; say('Link copied'); }
+          function failed() {
+            try { history.replaceState(null, '', url); } catch (e) {}
+            say('Copy failed — link placed in address bar');
+          }
+          function fallback() {
+            var t = document.createElement('textarea'), ok = false;
+            t.value = url; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+            document.body.appendChild(t); t.select();
+            try { ok = document.execCommand('copy'); } catch (e) {}
+            t.remove();
+            if (ok) done(); else failed();
+          }
+          function copy() {
+            if (navigator.clipboard && window.isSecureContext) {
+              navigator.clipboard.writeText(url).then(done, fallback);
+            } else {
+              fallback();
+            }
+          }
+          if (canShare) {
+            navigator.share({ title: document.title, url: url }).then(function () {
+              b.dataset.done = ''; say('Link shared');
+            }, function (e) {
+              if (!e || e.name !== 'AbortError') copy();
+            });
+          } else {
+            copy();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
