@@ -6,6 +6,44 @@
 
 > **Research prototype for demonstration purposes.** This is a simple, single-file harness that is able to detect real zero-day vulnerabilities. Note that it is a prototype, biased towards C/C++ memory safety bugs, and will produce false positives. We are sharing it as-is in the spirit of open research — expect sharp corners.
 
+> **About this fork.** This repository is maintained by [@Huge](https://github.com/huge)
+> as the open-source core of **[BudgetScan](https://ggsa.tech)**, a budget-governed AI
+> security scanner for pull requests and merge requests. It builds on
+> [AISLE's nano-analyzer](https://github.com/weareaisle/nano-analyzer) (Apache-2.0) and
+> adds the BudgetScan workflow around it: budget- and deadline-capped scanning,
+> multi-round skeptical triage, human verification of every lead before anything
+> reaches a maintainer, and the public
+> [Patch All the Software](https://ggsa.tech/stories/patch-all-the-software/)
+> pro-bono initiative. The scanner code below is AISLE's original; the impact
+> ledger and case studies are this fork's contribution.
+
+## Impact
+
+Since September 2026, scans run with this tooling have produced **37 verified
+upstream fixes by @Huge** (36 merged pull requests plus one authored upstream
+commit), reviewed and merged by the projects' own maintainers. Highlights:
+
+- **curl** — [commit 705b02e](https://github.com/curl/curl/commit/705b02e4160bead0f274791bc446fae5d2b2b717) by Martin Vlach, committed by Daniel Stenberg, shipped in curl 8.24.0
+- **ProFTPD** — [#2355](https://github.com/proftpd/proftpd/pull/2355): heap-buffer-overflow in mod_sftp_pam PAM authentication (ASan-verified), merged by TJ Saunders
+- **Nextcloud Desktop** — [#10997](https://github.com/nextcloud/desktop/pull/10997): request body and credentials no longer forwarded on cross-origin redirects
+- **oauth2 (Ruby)** — [#775](https://github.com/ruby-oauth/oauth2/pull/775) + [#776](https://github.com/ruby-oauth/oauth2/pull/776): token/credential leaks on redirects and in error messages
+- **mise** — [#14832](https://github.com/jdx/mise/pull/14832): git CLI option injection via unvalidated `?ref=`
+- **colly** — [#933](https://github.com/gocolly/colly/pull/933): stored XSS in the WebDebugger
+- **ghostty** — [#14905](https://github.com/ghostty-org/ghostty/pull/14905): measured ReDoS fix (696 ms → 0.3 ms), plus 3 more merged fixes
+- **tmux** — NULL-deref crash fix committed upstream crediting "reported by Martin Vlach" ([commit](https://github.com/tmux/tmux/commit/5932140d304ac7fd222e3404a507c15a44d026c6))
+- **dnsmasq, KDE Connect, rustic, micro, imap-codec, Himalaya, Keepass2Android, ForumMagnum** and more — full ledger with case studies at https://ggsa.tech
+
+In total, BudgetScan reports fixes merged or adopted in 25 open-source
+projects since September 2026, all contributed free of charge. Every finding
+is cross-examined by skeptical reviewer rounds and verified by a human before
+it is reported, so maintainers only see issues that hold up. The goal is
+simple: give small and mid-sized open-source projects the security review
+capacity that only large companies can usually afford.
+
+Maintained by [@Huge](https://github.com/huge) (primary maintainer) with
+[@Matoo125](https://github.com/Matoo125). Scan requests and contributions are
+welcome — see Issues.
+
 ## What it does
 
 Nano-analyzer is a simple single-file Python scanner that sends source code through a three-stage LLM pipeline:
@@ -38,7 +76,7 @@ This is a v0.1 prototype. Please keep the following in mind:
 ### Install
 
 ```bash
-git clone https://github.com/weareaisle/nano-analyzer.git
+git clone https://github.com/Huge/nano-analyzer.git
 cd nano-analyzer
 # No dependency installation needed. Run directly:
 python3 scan.py --help
