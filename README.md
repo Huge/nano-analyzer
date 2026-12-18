@@ -1,10 +1,34 @@
 # Nano-analyzer
 
-**A minimal LLM-powered zero-day vulnerability scanner by [AISLE](https://aisle.com).**
+**A minimal LLM-powered vulnerability scanner, forked from [AISLE](https://aisle.com)'s `nano-analyzer`.**
 
 ![aisle-nano-analyzer-diagram](aisle-nano-analyzer.png)
 
-> **Research prototype for demonstration purposes.** This is a simple, single-file harness that is able to detect real zero-day vulnerabilities. Note that it is a prototype, biased towards C/C++ memory safety bugs, and will produce false positives. We are sharing it as-is in the spirit of open research — expect sharp corners.
+> **About this repository.** This repository is the public Apache-2.0 fork of [AISLE's nano-analyzer](https://github.com/weareaisle/nano-analyzer) maintained by [@Huge](https://github.com/Huge) (Martin Vlach) and [@Matoo125](https://github.com/Matoo125) (Matej Vrzala) alongside our private **[BudgetScan](https://ggsa.tech)** engine — an independent project, not affiliated with AISLE. This fork keeps AISLE's single-file `scan.py` public and minimal, adding small CLI extensions (multiple file paths, `--extensions`, `--ignore-dirs`, and default `.venv`/build-directory ignores).
+>
+> The full BudgetScan engine (maintained in a separate private repository and not published here) builds on the same scan-and-triage architecture to add budget- and deadline-capped scanning, additional LLM backends, re-triage of earlier runs, and GitLab/GitHub CI integrations. It powers our pro-bono **[Patch All the Software](https://ggsa.tech/stories/patch-all-the-software/)** initiative, which produced the upstream fixes listed below.
+>
+> **Homepage & case studies:** <https://ggsa.tech> · **Questions or scan requests:** dev@ehlas.cz (CC safeAIwork@gmail.com)
+
+> **Upstream research prototype note (AISLE).** `scan.py` originates from AISLE's single-file research prototype, which is able to detect real zero-day vulnerabilities. It is biased towards C/C++ memory safety bugs and will produce false positives — shared as-is in the spirit of open research, so expect sharp corners.
+
+## Impact
+
+Since September 2026, pro-bono scans run with BudgetScan have produced **50+ verified upstream security and reliability fixes merged or adopted across 25+ open-source projects**, reviewed and accepted by the projects' own maintainers (all contributed free of charge). Highlights:
+
+- **curl** — [commit 705b02e](https://github.com/curl/curl/commit/705b02e4160bead0f274791bc446fae5d2b2b717): writeout JSON streaming fix authored by Martin Vlach, committed by Daniel Stenberg, shipped in curl 8.24.0
+- **ProFTPD** — [#2355](https://github.com/proftpd/proftpd/pull/2355): heap-buffer-overflow read in `mod_sftp_pam` PAM authentication (ASan-verified), merged by TJ Saunders
+- **Nextcloud Desktop** — [#10997](https://github.com/nextcloud/desktop/pull/10997): request body no longer forwarded on cross-origin redirects
+- **oauth2 (Ruby)** — [#775](https://github.com/ruby-oauth/oauth2/pull/775) + [#776](https://github.com/ruby-oauth/oauth2/pull/776): request body/query leaks on cross-origin redirects and credential leaks in error messages
+- **mise** — [#14832](https://github.com/jdx/mise/pull/14832): git CLI option injection via unvalidated `?ref=`
+- **colly** — [#933](https://github.com/gocolly/colly/pull/933): XSS in the WebDebugger
+- **ghostty** — [#14905](https://github.com/ghostty-org/ghostty/pull/14905): measured ReDoS fix (696 ms → 0.3 ms at `n=4000`), plus 3 more merged fixes ([#14595](https://github.com/ghostty-org/ghostty/pull/14595), [#14904](https://github.com/ghostty-org/ghostty/pull/14904), [#14924](https://github.com/ghostty-org/ghostty/pull/14924))
+- **tmux** — NULL-deref server crash fix committed upstream crediting "reported by Martin Vlach" ([commit 5932140](https://github.com/tmux/tmux/commit/5932140d304ac7fd222e3404a507c15a44d026c6))
+- **[VectorCraft](https://ggsa.tech/stories/vectorcraft-crafted-file-dos/), [dnsmasq](https://ggsa.tech/stories/dnsmasq-slaac-stale-hostname/), [KDE Connect](https://ggsa.tech/stories/kdeconnect-bluetooth-packet-size/), [rustic](https://github.com/rustic-rs/rustic_core/pull/590), [micro](https://github.com/micro-editor/micro/pull/4272), [imap-codec](https://github.com/duesee/imap-codec/pull/734), [Himalaya](https://ggsa.tech/stories/himalaya-terminal-injection-sanitization/), [Keepass2Android](https://github.com/PhilippC/keepass2android/pull/3321), [ForumMagnum](https://github.com/ForumMagnum/ForumMagnum/pull/13372)** and more — full list and case studies at <https://ggsa.tech/stories/#fixes>
+
+Every finding is cross-examined by skeptical reviewer rounds and verified by a human before it is reported, so maintainers only see issues that hold up. Our goal is to give small and mid-sized open-source projects the security review capacity that only large organizations can usually afford.
+
+Open-source maintainers can nominate a repository for a free scan or report a false positive — see [CONTRIBUTING.md](CONTRIBUTING.md) or email `dev@ehlas.cz` (CC `safeAIwork@gmail.com`).
 
 ## What it does
 
@@ -38,7 +62,7 @@ This is a v0.1 prototype. Please keep the following in mind:
 ### Install
 
 ```bash
-git clone https://github.com/weareaisle/nano-analyzer.git
+git clone https://github.com/Huge/nano-analyzer.git
 cd nano-analyzer
 # No dependency installation needed. Run directly:
 python3 scan.py --help
@@ -63,8 +87,8 @@ The scanner determines which key to use based on the model name: if it contains 
 ### Basic scan
 
 ```bash
-# Scan a single file
-python3 scan.py ./path/to/file.c
+# Scan one or more files
+python3 scan.py ./path/to/file.c ./path/to/other.c
 
 # Scan a directory recursively
 python3 scan.py ./path/to/src/
@@ -93,7 +117,7 @@ python3 scan.py ./src --triage-rounds 7
 
 | Flag | Default | Description |
 |------|---------|-------------|
-| `path` | *(required)* | File or directory to scan |
+| `paths` | *(required)* | One or more files or directories to scan |
 | `--model` | `gpt-5.4-nano` | Model for all stages (context, scan, triage) |
 | `--parallel` | `50` | Max concurrent scan API calls |
 | `--triage-threshold` | `medium` | Triage findings at or above this severity |
@@ -105,6 +129,8 @@ python3 scan.py ./src --triage-rounds 7
 | `--repo-dir` | auto | Repo root for grep lookups (auto: parent dir for files, scan dir for folders) |
 | `--output-dir` | `~/nano-analyzer-results/<timestamp>/` | Where to save results |
 | `--max-chars` | `200,000` | Skip files larger than this |
+| `--extensions` | default set | Comma-separated list of file extensions to scan (e.g. `.scala,.mill`) |
+| `--ignore-dirs` | `.venv`, build/cache dirs | Comma-separated list of additional directory names to ignore |
 | `--verbose-triage` | off | Show per-round triage progress |
 
 ## Output
