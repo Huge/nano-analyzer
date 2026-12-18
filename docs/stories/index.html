@@ -94,6 +94,22 @@
       </div>
 
       <article class="story-card">
+        <span class="story-badge">Released upstream &bull; November 2026</span>
+        <h3><a href="handy-dotool-multiline-text/">Handy: dictated text after a line break ran as input commands</a></h3>
+        <p><a href="https://handy.computer/" target="_blank" rel="noopener">Handy</a> is a free, open-source speech-to-text app that works offline, with about 43,000 stars. On Linux it can type text through <code class="code-tag">dotool</code>, which reads one command per line, but it sent the whole transcript as a single line. Everything after the first line break was executed as <code class="code-tag">key</code>, <code class="code-tag">click</code> or <code class="code-tag">mouseto</code> commands instead of typed. Our fix with unit tests was merged and released in v0.10.0.</p>
+        <ul class="story-timeline">
+          <li><strong>3 Oct 2026.</strong> We opened pull request #2199 with the fix and two unit tests.</li>
+          <li><strong>2 Nov.</strong> Merged and released the same day in v0.10.0.</li>
+        </ul>
+        <ul class="story-links">
+          <li><a href="handy-dotool-multiline-text/"><strong>Read the full story &rarr;</strong></a></li>
+          <li><a href="https://github.com/cjpais/Handy/pull/2199" target="_blank" rel="noopener">Pull request #2199</a></li>
+          <li><a href="https://github.com/cjpais/Handy/releases/tag/v0.10.0" target="_blank" rel="noopener">Release v0.10.0</a></li>
+        </ul>
+        <p class="story-caveat"><strong>How to read this.</strong> The scanner said critical; we would say medium. It needs Linux with dotool as the typing method, a line break in the text, and someone influencing what gets transcribed, such as a video or another speaker. The rating is ours, not the project&rsquo;s. Findings are leads for people, not verdicts.</p>
+      </article>
+
+      <article class="story-card">
         <span class="story-badge">Released upstream &bull; October 2026</span>
         <h3><a href="vectorcraft-crafted-file-dos/">VectorCraft: a file under 1&#160;KB could take the app down</a></h3>
         <p><a href="https://github.com/storytold/vectorcraft" target="_blank" rel="noopener">VectorCraft</a> is an open-source vector art tool in Rust, with about 12,000 stars. A document could ask for a polygon with four billion sides, a gradient mesh whose size overflowed, or repeats and patterns nested into billions of copies, while the editor&rsquo;s own commands kept the same values within bounds. Matej Vrzala turned five scan findings into pull requests with tests, and the maintainers merged all five within two days.</p>
