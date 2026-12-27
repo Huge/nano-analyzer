@@ -1316,10 +1316,18 @@ h2:target .h-copy {
 }
 
 /* ==========================================================================
-   Space theme (landing pages: <body class="space-theme">)
-   A fixed starfield canvas (space-bg.js) sits behind the whole page, and each
-   section carries one faint line-art decoration in the accent colour.
+   Space theme: <body class="space-theme space-home|space-hub|space-doc">
+   A fixed starfield canvas (space-bg.js) sits behind the whole page, and
+   faint line-art drawings in the accent colour sit in the page margins.
    ========================================================================== */
+
+.space-theme {
+  --deco-planet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%239aa8ff' stroke-width='1.4'%3E%3Cg transform='rotate(-18 100 100)'%3E%3Cellipse cx='100' cy='100' rx='92' ry='22'/%3E%3Ccircle cx='100' cy='100' r='46' fill='%230b0b0d'/%3E%3Cpath d='M58 84q42 10 84 0M55 104q45 9 90 0' opacity='.5'/%3E%3Cpath d='M8 100a92 22 0 0 0 184 0'/%3E%3C/g%3E%3Ccircle cx='182' cy='34' r='3' fill='%239aa8ff' stroke='none'/%3E%3C/svg%3E");
+  --deco-moon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%239aa8ff' stroke-width='1.4'%3E%3Ccircle cx='60' cy='60' r='42' fill='%230b0b0d'/%3E%3Cpath d='M60 18a30 42 0 0 1 0 84' stroke-dasharray='3 4' opacity='.6'/%3E%3Ccircle cx='44' cy='46' r='7'/%3E%3Ccircle cx='70' cy='78' r='5'/%3E%3Ccircle cx='38' cy='76' r='3'/%3E%3Ccircle cx='76' cy='40' r='2.5'/%3E%3C/svg%3E");
+  --deco-constellation: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 130' fill='none' stroke='%239aa8ff' stroke-width='1'%3E%3Cpath d='M14 34 64 18l46 32 50-12M110 50l22 56-50 14-18-70' opacity='.7'/%3E%3Cg fill='%23ececef' stroke='none'%3E%3Ccircle cx='14' cy='34' r='2.5'/%3E%3Ccircle cx='64' cy='18' r='3'/%3E%3Ccircle cx='110' cy='50' r='3.5'/%3E%3Ccircle cx='160' cy='38' r='2.5'/%3E%3Ccircle cx='132' cy='106' r='3'/%3E%3Ccircle cx='82' cy='120' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+  --deco-orbit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 140' fill='none' stroke='%239aa8ff' stroke-width='1.2'%3E%3Cellipse cx='110' cy='70' rx='100' ry='34' transform='rotate(-12 110 70)' stroke-dasharray='4 6' opacity='.7'/%3E%3Ccircle cx='110' cy='70' r='16' fill='%230b0b0d'/%3E%3Ccircle cx='110' cy='70' r='24' opacity='.25'/%3E%3Ccircle cx='196' cy='40' r='6' fill='%2367d4e8' stroke='none'/%3E%3C/svg%3E");
+  --deco-satellite: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 120' fill='none' stroke='%239aa8ff' stroke-width='1.3'%3E%3Cg transform='rotate(-20 85 60)'%3E%3Crect x='72' y='46' width='26' height='28' rx='3' fill='%230b0b0d'/%3E%3Crect x='14' y='50' width='50' height='20'/%3E%3Crect x='106' y='50' width='50' height='20'/%3E%3Cpath d='M64 60h8M98 60h8M30.7 50v20M47.3 50v20M122.7 50v20M139.3 50v20M85 46V30' /%3E%3Ccircle cx='85' cy='27' r='3'/%3E%3C/g%3E%3Cpath d='M130 104q10-6 18-2M136 112q14-9 26-4' opacity='.5'/%3E%3C/svg%3E");
+}
 
 .space-bg {
   position: fixed;
@@ -1339,15 +1347,17 @@ h2:target .h-copy {
 }
 
 .space-theme .hero,
-.space-theme .section {
+.space-theme .section,
+.space-theme .doc {
   position: relative;
   isolation: isolate;
   overflow-x: clip;
 }
 
 .space-theme .hero::after,
-.space-theme .section::after {
-  content: "";
+.space-theme .section::after,
+.space-theme .doc::before,
+.space-theme .doc::after {
   position: absolute;
   z-index: -1;
   pointer-events: none;
@@ -1355,56 +1365,104 @@ h2:target .h-copy {
   opacity: 0.4;
 }
 
-/* Hero: ringed planet, top right */
+/* Every hero: ringed planet, top right */
 .space-theme .hero::after {
+  content: "";
   top: 48px;
   right: max(-40px, calc((100vw - 1280px) / 2));
   width: 240px;
   height: 240px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%239aa8ff' stroke-width='1.4'%3E%3Cg transform='rotate(-18 100 100)'%3E%3Cellipse cx='100' cy='100' rx='92' ry='22'/%3E%3Ccircle cx='100' cy='100' r='46' fill='%230b0b0d'/%3E%3Cpath d='M58 84q42 10 84 0M55 104q45 9 90 0' opacity='.5'/%3E%3Cpath d='M8 100a92 22 0 0 0 184 0'/%3E%3C/g%3E%3Ccircle cx='182' cy='34' r='3' fill='%239aa8ff' stroke='none'/%3E%3C/svg%3E");
+  background-image: var(--deco-planet);
 }
 
-/* How it works: cratered moon, bottom left */
-.space-theme #how::after {
+.space-theme .hero-slim::after {
+  top: 24px;
+  width: 180px;
+  height: 180px;
+}
+
+/* Landing page: one drawing per section */
+.space-home #how::after {
+  content: "";
   bottom: 40px;
   /* in the left gutter, clear of the step list; slides off screen when there's no gutter */
   left: calc((100vw - 1080px) / 2 - 130px);
   width: 150px;
   height: 150px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%239aa8ff' stroke-width='1.4'%3E%3Ccircle cx='60' cy='60' r='42' fill='%230b0b0d'/%3E%3Cpath d='M60 18a30 42 0 0 1 0 84' stroke-dasharray='3 4' opacity='.6'/%3E%3Ccircle cx='44' cy='46' r='7'/%3E%3Ccircle cx='70' cy='78' r='5'/%3E%3Ccircle cx='38' cy='76' r='3'/%3E%3Ccircle cx='76' cy='40' r='2.5'/%3E%3C/svg%3E");
+  background-image: var(--deco-moon);
 }
 
-/* What you get: constellation, top right */
-.space-theme #features::after {
+.space-home #features::after {
+  content: "";
   top: 36px;
   right: max(-10px, calc((100vw - 1240px) / 2));
   width: 200px;
   height: 140px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 130' fill='none' stroke='%239aa8ff' stroke-width='1'%3E%3Cpath d='M14 34 64 18l46 32 50-12M110 50l22 56-50 14-18-70' opacity='.7'/%3E%3Cg fill='%23ececef' stroke='none'%3E%3Ccircle cx='14' cy='34' r='2.5'/%3E%3Ccircle cx='64' cy='18' r='3'/%3E%3Ccircle cx='110' cy='50' r='3.5'/%3E%3Ccircle cx='160' cy='38' r='2.5'/%3E%3Ccircle cx='132' cy='106' r='3'/%3E%3Ccircle cx='82' cy='120' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: var(--deco-constellation);
 }
 
-/* Fixes: small planet on a dashed orbit, top left */
-.space-theme #fixes::after {
+.space-home #fixes::after {
+  content: "";
   top: 40px;
   left: max(-50px, calc((100vw - 1300px) / 2));
   width: 220px;
   height: 140px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 140' fill='none' stroke='%239aa8ff' stroke-width='1.2'%3E%3Cellipse cx='110' cy='70' rx='100' ry='34' transform='rotate(-12 110 70)' stroke-dasharray='4 6' opacity='.7'/%3E%3Ccircle cx='110' cy='70' r='16' fill='%230b0b0d'/%3E%3Ccircle cx='110' cy='70' r='24' opacity='.25'/%3E%3Ccircle cx='196' cy='40' r='6' fill='%2367d4e8' stroke='none'/%3E%3C/svg%3E");
+  background-image: var(--deco-orbit);
 }
 
-/* Contact: satellite, bottom right */
-.space-theme #contact::after {
+.space-home #contact::after {
+  content: "";
   bottom: 32px;
   right: max(-20px, calc((100vw - 1260px) / 2));
   width: 170px;
   height: 120px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 120' fill='none' stroke='%239aa8ff' stroke-width='1.3'%3E%3Cg transform='rotate(-20 85 60)'%3E%3Crect x='72' y='46' width='26' height='28' rx='3' fill='%230b0b0d'/%3E%3Crect x='14' y='50' width='50' height='20'/%3E%3Crect x='106' y='50' width='50' height='20'/%3E%3Cpath d='M64 60h8M98 60h8M30.7 50v20M47.3 50v20M122.7 50v20M139.3 50v20M85 46V30' /%3E%3Ccircle cx='85' cy='27' r='3'/%3E%3C/g%3E%3Cpath d='M130 104q10-6 18-2M136 112q14-9 26-4' opacity='.5'/%3E%3C/svg%3E");
+  background-image: var(--deco-satellite);
 }
 
-/* Narrow screens: the stars stay, the decorations would crowd the text */
+/* Updates hub: headings are left-aligned, so drawings go top right */
+.space-hub #updates::after,
+.space-hub #fixes::after {
+  content: "";
+  top: 32px;
+  right: max(-20px, calc((100vw - 1260px) / 2));
+  width: 200px;
+  height: 140px;
+}
+
+.space-hub #updates::after { background-image: var(--deco-constellation); }
+.space-hub #fixes::after { background-image: var(--deco-orbit); }
+
+/* Story pages: planet in the right margin, moon in the left, beside the 780px column */
+.space-doc .doc::before {
+  content: "";
+  top: 40px;
+  right: calc((100vw - 780px) / 2 - 210px);
+  width: 180px;
+  height: 180px;
+  background-image: var(--deco-planet);
+}
+
+.space-doc .doc::after {
+  content: "";
+  top: 640px;
+  left: calc((100vw - 780px) / 2 - 170px);
+  width: 130px;
+  height: 130px;
+  background-image: var(--deco-moon);
+}
+
+/* Narrow screens: the stars stay, the drawings would crowd the text */
 @media (max-width: 760px) {
   .space-theme .hero::after,
   .space-theme .section::after {
+    display: none;
+  }
+}
+
+/* Story margins are too narrow for drawings below this width */
+@media (max-width: 1160px) {
+  .space-doc .doc::before,
+  .space-doc .doc::after {
     display: none;
   }
 }

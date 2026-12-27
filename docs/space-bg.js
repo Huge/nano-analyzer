@@ -83,10 +83,14 @@
   }
 
   // Dim stars behind the content column so text stays calm; full brightness at the edges.
-  // The column is the 1080px container (the whole width on phones).
+  // The column width comes from the canvas's data-column (default 1080, the whole width on phones).
+  var column = parseFloat(canvas.getAttribute('data-column')) || 1080;
   function edgeFade(x) {
-    var c = w / 2, half = Math.min(540, c);
-    var t = (Math.abs(x - c) - half * 0.55) / (half * 0.6);
+    var c = w / 2, half = Math.min(column / 2, c);
+    // Wide layouts have open space inside the container; a narrow reading column is text edge to edge.
+    var start = column < 1000 ? half * 0.95 : half * 0.55;
+    var span = column < 1000 ? 150 : half * 0.6;
+    var t = (Math.abs(x - c) - start) / span;
     t = t < 0 ? 0 : t > 1 ? 1 : t;
     var floor = w < 760 ? 0.45 : 0.2; // phones have no empty edges, so dim less
     return floor + (1 - floor) * t * t * (3 - 2 * t);
