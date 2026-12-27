@@ -20,7 +20,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L3 7V12C3 17.52 6.84 22.48 12 24C17.16 22.48 21 17.52 21 12V7L12 2Z' fill='%239aa8ff' fill-opacity='.35' stroke='%239aa8ff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="space-theme">
+  <canvas class="space-bg" aria-hidden="true"></canvas>
   <header class="navbar">
     <div class="container nav-container">
       <a href="./" class="brand-logo">
@@ -38,8 +39,7 @@
   </header>
 
   <main>
-    <section class="hero hero-has-space">
-      <canvas class="hero-space" aria-hidden="true"></canvas>
+    <section class="hero">
       <div class="container hero-container">
         <span class="eyebrow"><span class="pulse-dot"></span>Early access</span>
         <h1 class="hero-title">We scan codebases for security bugs.</h1>
@@ -208,6 +208,6 @@
       </nav>
     </div>
   </footer>
-  <script src="hero-space.js" defer></script>
+  <script src="space-bg.js" defer></script>
 </body>
 </html>
