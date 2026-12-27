@@ -5,6 +5,12 @@
 (function () {
   var canvas = document.querySelector('.space-bg');
   if (!canvas || !canvas.getContext) return;
+  // Only draw when the stylesheet has made the canvas a fixed background layer.
+  // A stale cached style.css would otherwise leave it in the page flow, above the menu.
+  if (getComputedStyle(canvas).position !== 'fixed') {
+    canvas.style.display = 'none';
+    return;
+  }
   var ctx = canvas.getContext('2d');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
