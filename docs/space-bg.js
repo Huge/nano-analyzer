@@ -61,7 +61,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     // Density scales with area, capped so large screens stay cheap.
-    var total = Math.min(900, Math.round((w * h) / 1100));
+    var total = Math.min(800, Math.round((w * h) / 1400));
     stars = [];
     LAYERS.forEach(function (L, i) {
       var n = Math.round(total * L.share);
@@ -82,6 +82,16 @@
     };
   }
 
+  // Dim stars behind the content column so text stays calm; full brightness at the edges.
+  // The column is the 1080px container (the whole width on phones).
+  function edgeFade(x) {
+    var c = w / 2, half = Math.min(540, c);
+    var t = (Math.abs(x - c) - half * 0.55) / (half * 0.6);
+    t = t < 0 ? 0 : t > 1 ? 1 : t;
+    var floor = w < 760 ? 0.45 : 0.2; // phones have no empty edges, so dim less
+    return floor + (1 - floor) * t * t * (3 - 2 * t);
+  }
+
   function draw(dt) {
     var scrollY = window.scrollY || 0;
     ctx.clearRect(0, 0, w, h);
@@ -94,7 +104,7 @@
       var y = (s.y - scrollY * LAYERS[s.layer].scroll) % h;
       if (y < 0) y += h;
       var twinkle = 0.75 + 0.25 * Math.sin(clock * s.tw + s.ph);
-      ctx.fillStyle = 'rgba(' + s.tint + ',' + (s.a * twinkle).toFixed(3) + ')';
+      ctx.fillStyle = 'rgba(' + s.tint + ',' + (s.a * twinkle * edgeFade(s.x)).toFixed(3) + ')';
       ctx.beginPath();
       ctx.arc(s.x, y, s.r, 0, Math.PI * 2);
       ctx.fill();
