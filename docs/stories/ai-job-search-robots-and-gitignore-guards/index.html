@@ -21,9 +21,10 @@
 
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../style.css?v=space-3">
 </head>
-<body>
+<body class="space-theme space-doc">
+  <canvas class="space-bg" aria-hidden="true" data-column="780" style="position:fixed;top:0;left:0;z-index:-1;width:100%;height:100vh;pointer-events:none"></canvas>
 
   <header class="navbar">
     <div class="container nav-container">
@@ -102,5 +103,6 @@ return len(pattern) if re.match(rx, path) else -1</code></pre>
       </nav>
     </div>
   </footer>
+  <script src="../../space-bg.js?v=space-4" defer></script>
 </body>
 </html>
