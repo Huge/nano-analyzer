@@ -89,6 +89,22 @@
 
       <article class="story-card">
         <span class="story-badge">Vydáno v upstreamu &bull; listopad 2026</span>
+        <h3><a href="superfile-archive-path-escape/">superfile: rozbalení archivu mohlo zapsat mimo cílovou složku</a></h3>
+        <p><a href="https://github.com/yorukot/superfile" target="_blank" rel="noopener">superfile</a> je správce souborů do terminálu s asi 24 000 hvězdami. Verze knihovny, kterou rozbaloval archivy, porovnávala cesty jako prostý text, takže upravená položka mohla vytvořit nebo přepsat soubory vedle cílové složky. Nahlásili jsme to soukromě; projekt knihovnu aktualizoval, vydal v1.6.1 a zveřejnil advisory, kde nás uvádí.</p>
+        <ul class="story-timeline">
+          <li><strong>21. 10. 2026.</strong> Soukromé hlášení s reprodukcí a patchem.</li>
+          <li><strong>19.&#8211;20. 11.</strong> Opraveno, vydáno ve v1.6.1 a zveřejněno jako advisory.</li>
+        </ul>
+        <ul class="story-links">
+          <li><a href="superfile-archive-path-escape/"><strong>Přečíst celý příběh &rarr;</strong></a></li>
+          <li><a href="https://github.com/yorukot/superfile/security/advisories/GHSA-3fx4-fc6c-7v6w" target="_blank" rel="noopener">GHSA-3fx4-fc6c-7v6w</a></li>
+          <li><a href="https://github.com/yorukot/superfile/releases/tag/v1.6.1" target="_blank" rel="noopener">Vydání v1.6.1</a></li>
+        </ul>
+        <p class="story-caveat"><strong>Jak to číst.</strong> Střední závažnost a ne zápis kamkoli na disk: jen sousední cesty začínající jménem cílové složky. Knihovna už chybu opravenou měla; superfile si opravu nevzal. Nálezy jsou podněty pro lidi, ne rozsudky.</p>
+      </article>
+
+      <article class="story-card">
+        <span class="story-badge">Vydáno v upstreamu &bull; listopad 2026</span>
         <h3><a href="handy-dotool-multiline-text/">Handy: diktovaný text za zalomením řádku se vykonal jako příkazy</a></h3>
         <p><a href="https://handy.computer/" target="_blank" rel="noopener">Handy</a> je bezplatná open-source aplikace pro převod řeči na text, která funguje offline, s asi 43 000 hvězdami. Na Linuxu umí psát text přes <code class="code-tag">dotool</code>, který čte jeden příkaz na řádek, jenže celý přepis posílala jako jediný řádek. Vše za prvním zalomením se místo napsání vykonalo jako příkazy <code class="code-tag">key</code>, <code class="code-tag">click</code> nebo <code class="code-tag">mouseto</code>. Naše oprava s unit testy byla začleněna a vyšla ve v0.10.0.</p>
         <ul class="story-timeline">

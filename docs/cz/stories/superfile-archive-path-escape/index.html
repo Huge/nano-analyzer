@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+  <title>superfile: rozbalení archivu mohlo zapsat mimo cílovou složku | BudgetScan</title>
+  <meta name="description" content="Upravený archiv mohl vytvořit nebo přepsat soubory vedle složky, do které ho superfile rozbaloval. Nahlásili jsme to soukromě; opraveno ve v1.6.1 s advisory GHSA-3fx4-fc6c-7v6w.">
+  <link rel="canonical" href="https://huge.github.io/nano-analyzer/cz/stories/superfile-archive-path-escape/">
+  <link rel="alternate" hreflang="en" href="https://huge.github.io/nano-analyzer/stories/superfile-archive-path-escape/">
+  <link rel="alternate" hreflang="cs" href="https://huge.github.io/nano-analyzer/cz/stories/superfile-archive-path-escape/">
+  <link rel="alternate" hreflang="x-default" href="https://huge.github.io/nano-analyzer/stories/superfile-archive-path-escape/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BudgetScan">
+  <meta property="og:title" content="superfile: rozbalení archivu mohlo zapsat mimo cílovou složku">
+  <meta property="og:description" content="Upravený archiv mohl vytvořit nebo přepsat soubory vedle složky, do které ho superfile rozbaloval. Nahlásili jsme to soukromě; opraveno ve v1.6.1 s advisory GHSA-3fx4-fc6c-7v6w.">
+  <meta property="og:url" content="https://huge.github.io/nano-analyzer/cz/stories/superfile-archive-path-escape/">
+  <meta property="og:locale" content="cs_CZ">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#0b0b0d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L3 7V12C3 17.52 6.84 22.48 12 24C17.16 22.48 21 17.52 21 12V7L12 2Z' fill='%239aa8ff' fill-opacity='.35' stroke='%239aa8ff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../../" class="brand-logo">
+        <span class="logo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v5c0 5.5 3.8 10.5 9 12 5.2-1.5 9-6.5 9-12V7z"/><path d="M12 17V8M8.5 11.5 12 8l3.5 3.5"/></svg></span>
+        <span class="brand-name">BudgetScan</span>
+      </a>
+      <nav class="nav-links" aria-label="Hlavní">
+        <a href="../../stories/" aria-current="page">Novinky</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="../../../stories/superfile-archive-path-escape/" class="lang-btn" lang="en" hreflang="en" aria-label="EN — English version">EN</a>
+        <a href="../../#contact" class="btn btn-nav">Napište nám</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc">
+    <div class="container doc-container">
+      <p><span class="tag-status tag-available">Opraveno ve v1.6.1, 20. 11. 2026</span> &nbsp;Bezpečnostní advisory na základě našeho hlášení</p>
+      <h1>superfile: rozbalení archivu mohlo zapsat mimo cílovou složku</h1>
+      <p>Náš skener upozornil, že <a href="https://github.com/yorukot/superfile" target="_blank" rel="noopener">superfile</a>, open-source správce souborů do terminálu napsaný v Go, s asi 24 000 hvězdami na GitHubu, mohl při rozbalování archivu zapsat soubory mimo cílovou složku. Nahlásili jsme to soukromě 21. 10. 2026 s reprodukcí a patchem. Projekt chybu 19. 11. opravil, 20. 11. vydal v1.6.1 a zveřejnil <a href="https://github.com/yorukot/superfile/security/advisories/GHSA-3fx4-fc6c-7v6w" target="_blank" rel="noopener">GHSA-3fx4-fc6c-7v6w</a>, kde nás uvádí jako nahlašovatele.</p>
+
+      <h2 id="problem">Co bylo špatně</h2>
+      <p>Klávesa pro rozbalení (ve výchozím nastavení <code class="code-tag">Ctrl+E</code>) vytvoří složku pojmenovanou podle archivu a předá archiv knihovně <a href="https://github.com/golift/xtractr" target="_blank" rel="noopener">xtractr</a> s touto složkou jako cílem. superfile sám jména položek nekontroluje. Verze xtractr, které používal, ověřovaly, že položka zůstala uvnitř, porovnáním začátku obou cest jako textu, bez oddělovače adresářů:</p>
+      <pre><code>cílová složka:   /home/u/dl/archive
+položka:         ../archive-escaped/pwned.txt
+výsledná cesta:  /home/u/dl/archive-escaped/pwned.txt
+
+strings.HasPrefix(path, outputDir) // true, přitom je to jiná složka</code></pre>
+      <p>Takto sestavené archivy zip i tar zapsaly soubor vedle cílové složky, a to na větvi <code class="code-tag">main</code> i ve verzi 1.6.0. Advisory uvádí jako zasažené verze 1.1.3 až 1.6.0.</p>
+
+      <h2 id="reach">Kam až to dosáhlo</h2>
+      <p>Nešlo o zápis kamkoli na disk. Prošly jen cesty v nadřazené složce archivu, jejichž jméno začíná jménem cílové složky: rozbalení <code class="code-tag">~/Downloads/release.zip</code> mohlo vytvořit nebo přepsat cokoli odpovídající <code class="code-tag">~/Downloads/release*</code>. Uživatel musí archiv sám rozbalit a útočník musí znát nebo uhádnout jméno, pod kterým je uložený. Advisory hodnotí závažnost jako střední.</p>
+
+      <h2 id="fix">Jak to bylo opraveno</h2>
+      <p>Knihovna xtractr už díru měla zavřenou (commit <a href="https://github.com/golift/xtractr/commit/5e7856d" target="_blank" rel="noopener">5e7856d</a>, ve v0.4.1); superfile ale stál na starší verzi. Navrhli jsme přechod na v0.8.0 s testem, který rozbalí zip a tar s takovou položkou; před změnou selhal a po ní prošel. Projekt upgrade provedl v <a href="https://github.com/yorukot/superfile/pull/1719" target="_blank" rel="noopener">pull requestu #1719</a>, rovnou na v0.9.0 a s vlastními regresními testy pro zip i tar, které pokrývají i symlinky v cílové složce mířící ven.</p>
+
+      <h2 id="timeline">Časová osa</h2>
+      <ul class="story-timeline">
+        <li><strong>20. 10. 2026.</strong> Sken superfile přinesl devět podnětů. Osm se týkalo řídicích sekvencí terminálu a při ověření neobstálo; tento ano.</li>
+        <li><strong>21. 10.</strong> Soukromé hlášení přes GitHub s reprodukcí a patchem.</li>
+        <li><strong>19. 11.</strong> Projekt začlenil <a href="https://github.com/yorukot/superfile/pull/1719" target="_blank" rel="noopener">#1719</a>.</li>
+        <li><strong>20. 11.</strong> Vyšla <a href="https://github.com/yorukot/superfile/releases/tag/v1.6.1" target="_blank" rel="noopener">v1.6.1</a> a advisory byla zveřejněna.</li>
+      </ul>
+
+      <h2 id="takeaway">Jak to číst</h2>
+      <p>Chyba byla v závislosti a knihovna ji opravila dřív, než jsme na ni narazili. Náš podíl je, že jsme si všimli, že superfile stále běží na starém kódu, ukázali, co to pro superfile znamená, a soukromě to projektu řekli. Poznámky k vydání v1.6.1 opravu uvádějí jen jako &bdquo;Update xtractr to v0.9.0&ldquo;. Pokud superfile používáte, aktualizujte na 1.6.1 nebo novější. Nálezy jsou podněty pro lidi, ne rozsudky.</p>
+
+      <h2 id="sources">Zdroje</h2>
+      <ul>
+        <li><a href="https://github.com/yorukot/superfile/security/advisories/GHSA-3fx4-fc6c-7v6w" target="_blank" rel="noopener">Advisory GHSA-3fx4-fc6c-7v6w</a></li>
+        <li><a href="https://github.com/yorukot/superfile/pull/1719" target="_blank" rel="noopener">Pull request yorukot/superfile#1719</a></li>
+        <li><a href="https://github.com/yorukot/superfile/releases/tag/v1.6.1" target="_blank" rel="noopener">superfile v1.6.1</a></li>
+        <li><a href="https://github.com/golift/xtractr/commit/5e7856d" target="_blank" rel="noopener">commit 5e7856d v xtractr</a></li>
+      </ul>
+      <p><a href="../">&larr; Zpět na novinky</a></p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 BudgetScan. Postaveno na open-source <a href="https://github.com/weareaisle/nano-analyzer" target="_blank" rel="noopener">nano-analyzer</a> od AISLE (Apache-2.0); nezávislý projekt, nejsme s AISLE propojeni.</p>
+      <nav class="footer-nav" aria-label="Patička">
+        <a href="../../stories/">Novinky</a>
+        <a href="../../privacy/">Soukromí</a>
+        <a href="../../#contact">Kontakt</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

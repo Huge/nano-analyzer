@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+  <title>superfile: extracting an archive could write outside its folder | BudgetScan</title>
+  <meta name="description" content="A crafted archive could create or overwrite files next to the folder superfile extracted it into. We reported it privately; fixed in v1.6.1 with advisory GHSA-3fx4-fc6c-7v6w.">
+  <link rel="canonical" href="https://huge.github.io/nano-analyzer/stories/superfile-archive-path-escape/">
+  <link rel="alternate" hreflang="en" href="https://huge.github.io/nano-analyzer/stories/superfile-archive-path-escape/">
+  <link rel="alternate" hreflang="cs" href="https://huge.github.io/nano-analyzer/cz/stories/superfile-archive-path-escape/">
+  <link rel="alternate" hreflang="x-default" href="https://huge.github.io/nano-analyzer/stories/superfile-archive-path-escape/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BudgetScan">
+  <meta property="og:title" content="superfile: extracting an archive could write outside its folder">
+  <meta property="og:description" content="A crafted archive could create or overwrite files next to the folder superfile extracted it into. We reported it privately; fixed in v1.6.1 with advisory GHSA-3fx4-fc6c-7v6w.">
+  <meta property="og:url" content="https://huge.github.io/nano-analyzer/stories/superfile-archive-path-escape/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#0b0b0d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L3 7V12C3 17.52 6.84 22.48 12 24C17.16 22.48 21 17.52 21 12V7L12 2Z' fill='%239aa8ff' fill-opacity='.35' stroke='%239aa8ff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../../" class="brand-logo">
+        <span class="logo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v5c0 5.5 3.8 10.5 9 12 5.2-1.5 9-6.5 9-12V7z"/><path d="M12 17V8M8.5 11.5 12 8l3.5 3.5"/></svg></span>
+        <span class="brand-name">BudgetScan</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="../../stories/" aria-current="page">Updates</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="../../cz/stories/superfile-archive-path-escape/" class="lang-btn" lang="cs" hreflang="cs" aria-label="CZ — Česká verze">CZ</a>
+        <a href="../../#contact" class="btn btn-nav">Contact us</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc">
+    <div class="container doc-container">
+      <p><span class="tag-status tag-available">Fixed in v1.6.1, 20 Nov 2026</span> &nbsp;Security advisory, reported by us</p>
+      <h1>superfile: extracting an archive could write outside its folder</h1>
+      <p>Our scanner flagged that <a href="https://github.com/yorukot/superfile" target="_blank" rel="noopener">superfile</a>, an open-source terminal file manager written in Go, with about 24,000 stars on GitHub, could write files outside the folder it was extracting an archive into. We reported it privately on 21 Oct 2026 with a reproducer and a patch. The project fixed it on 19 Nov, released v1.6.1 on 20 Nov and published <a href="https://github.com/yorukot/superfile/security/advisories/GHSA-3fx4-fc6c-7v6w" target="_blank" rel="noopener">GHSA-3fx4-fc6c-7v6w</a>, crediting us as reporter.</p>
+
+      <h2 id="problem">What was wrong</h2>
+      <p>Pressing the extract key (<code class="code-tag">Ctrl+E</code> by default) creates a folder named after the archive and hands the archive to the <a href="https://github.com/golift/xtractr" target="_blank" rel="noopener">xtractr</a> library with that folder as the output directory. superfile does not check entry names itself. The xtractr versions it used decided whether an entry stayed inside by comparing the beginning of the two paths as text, without a path separator:</p>
+      <pre><code>output folder:   /home/u/dl/archive
+archive entry:   ../archive-escaped/pwned.txt
+resulting path:  /home/u/dl/archive-escaped/pwned.txt
+
+strings.HasPrefix(path, outputDir) // true, yet it is a different folder</code></pre>
+      <p>Zip and tar archives built this way wrote the file next to the output folder, both on superfile&rsquo;s <code class="code-tag">main</code> branch and on v1.6.0. The advisory lists versions 1.1.3 to 1.6.0 as affected.</p>
+
+      <h2 id="reach">How far it reached</h2>
+      <p>This was not a write to any path on the disk. Only paths in the archive&rsquo;s parent folder whose names start with the output folder&rsquo;s name get through: extracting <code class="code-tag">~/Downloads/release.zip</code> could create or overwrite things matching <code class="code-tag">~/Downloads/release*</code>. The user has to extract the archive, and the attacker has to know or guess the name it is saved under. The advisory rates it medium.</p>
+
+      <h2 id="fix">How it was fixed</h2>
+      <p>xtractr had already closed this hole (commit <a href="https://github.com/golift/xtractr/commit/5e7856d" target="_blank" rel="noopener">5e7856d</a>, in v0.4.1); superfile was still on an older version. We proposed upgrading to v0.8.0, with a test that extracts a zip and a tar carrying such an entry; it failed before the change and passed after. The project made the upgrade in <a href="https://github.com/yorukot/superfile/pull/1719" target="_blank" rel="noopener">pull request #1719</a>, going to v0.9.0 with its own zip and tar regression tests, which also cover symlinks in the output folder that point outside it.</p>
+
+      <h2 id="timeline">Timeline</h2>
+      <ul class="story-timeline">
+        <li><strong>20 Oct 2026.</strong> A scan of superfile produced nine leads. Eight were about terminal escape sequences and did not hold up when we checked them; this one did.</li>
+        <li><strong>21 Oct.</strong> Private report through GitHub, with a reproducer and a patch.</li>
+        <li><strong>19 Nov.</strong> The project merged <a href="https://github.com/yorukot/superfile/pull/1719" target="_blank" rel="noopener">#1719</a>.</li>
+        <li><strong>20 Nov.</strong> <a href="https://github.com/yorukot/superfile/releases/tag/v1.6.1" target="_blank" rel="noopener">v1.6.1</a> was released and the advisory published.</li>
+      </ul>
+
+      <h2 id="takeaway">How to read this</h2>
+      <p>The flaw was in a dependency, and the library had fixed it before we found it. Our part was noticing that superfile still ran the old code, showing what that meant for superfile and telling the project privately. The v1.6.1 release notes list it only as &ldquo;Update xtractr to v0.9.0&rdquo;. If you use superfile, update to 1.6.1 or later. Findings are leads for people, not verdicts.</p>
+
+      <h2 id="sources">Sources</h2>
+      <ul>
+        <li><a href="https://github.com/yorukot/superfile/security/advisories/GHSA-3fx4-fc6c-7v6w" target="_blank" rel="noopener">Advisory GHSA-3fx4-fc6c-7v6w</a></li>
+        <li><a href="https://github.com/yorukot/superfile/pull/1719" target="_blank" rel="noopener">Pull request yorukot/superfile#1719</a></li>
+        <li><a href="https://github.com/yorukot/superfile/releases/tag/v1.6.1" target="_blank" rel="noopener">superfile v1.6.1</a></li>
+        <li><a href="https://github.com/golift/xtractr/commit/5e7856d" target="_blank" rel="noopener">xtractr commit 5e7856d</a></li>
+      </ul>
+      <p><a href="../">&larr; Back to Updates</a></p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 BudgetScan. Built on AISLE&rsquo;s open-source <a href="https://github.com/weareaisle/nano-analyzer" target="_blank" rel="noopener">nano-analyzer</a> (Apache-2.0); independent project, not affiliated with AISLE.</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="../../stories/">Updates</a>
+        <a href="../../privacy/">Privacy</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
