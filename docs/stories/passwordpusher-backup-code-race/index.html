@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+  <title>PasswordPusher: one 2FA backup code could be accepted twice | BudgetScan</title>
+  <meta name="description" content="Two simultaneous requests with the same backup code could both succeed. Our fix puts the check and the consumption under one lock and shipped in v2.20.5.">
+  <link rel="canonical" href="https://huge.github.io/nano-analyzer/stories/passwordpusher-backup-code-race/">
+  <link rel="alternate" hreflang="en" href="https://huge.github.io/nano-analyzer/stories/passwordpusher-backup-code-race/">
+  <link rel="alternate" hreflang="cs" href="https://huge.github.io/nano-analyzer/cz/stories/passwordpusher-backup-code-race/">
+  <link rel="alternate" hreflang="x-default" href="https://huge.github.io/nano-analyzer/stories/passwordpusher-backup-code-race/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BudgetScan">
+  <meta property="og:title" content="PasswordPusher: one 2FA backup code could be accepted twice">
+  <meta property="og:description" content="Two simultaneous requests with the same backup code could both succeed. Our fix puts the check and the consumption under one lock and shipped in v2.20.5.">
+  <meta property="og:url" content="https://huge.github.io/nano-analyzer/stories/passwordpusher-backup-code-race/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#0b0b0d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L3 7V12C3 17.52 6.84 22.48 12 24C17.16 22.48 21 17.52 21 12V7L12 2Z' fill='%239aa8ff' fill-opacity='.35' stroke='%239aa8ff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../../" class="brand-logo">
+        <span class="logo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v5c0 5.5 3.8 10.5 9 12 5.2-1.5 9-6.5 9-12V7z"/><path d="M12 17V8M8.5 11.5 12 8l3.5 3.5"/></svg></span>
+        <span class="brand-name">BudgetScan</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="../../stories/" aria-current="page">Updates</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="../../cz/stories/passwordpusher-backup-code-race/" class="lang-btn" lang="cs" hreflang="cs" aria-label="CZ — Česká verze">CZ</a>
+        <a href="../../#contact" class="btn btn-nav">Contact us</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc">
+    <div class="container doc-container">
+      <p><span class="tag-status tag-available">Released in v2.20.5, 27 Dec 2026</span> &nbsp;Upstream fix in PasswordPusher</p>
+      <h1>PasswordPusher: one 2FA backup code could be accepted twice</h1>
+      <p>Our scanner flagged that <a href="https://github.com/pglombardo/PasswordPusher" target="_blank" rel="noopener">PasswordPusher</a>, an open-source app for sharing passwords and secrets through links that expire, with about 3,300 stars on GitHub, could accept a single-use two-factor backup code twice. We opened a pull request with a fix and a regression test. It was merged on 24 Dec 2026 and shipped in v2.20.5 on 27 Dec.</p>
+
+      <h2 id="problem">What was wrong</h2>
+      <p><code class="code-tag">verify_and_consume_otp!</code> took a database lock to check a TOTP code, but checked and removed backup codes after releasing it, and without any lock when the account had no TOTP secret. Two requests arriving together with the same backup code could both read the list of unused codes, both find a match and both succeed before either saved the removal. Shortened from the old code:</p>
+      <pre><code>if otp_secret.present?
+  with_lock do
+    reload
+    token_time = totp.verify(normalized, after: last_otp_timestep, drift_behind: 15)
+    if token_time
+      update!(last_otp_timestep: token_time.to_i)
+      return true
+    end
+  end
+end
+
+consume_backup_code!(normalized)   # outside the lock</code></pre>
+
+      <h2 id="fix">How it was fixed</h2>
+      <p>Our <a href="https://github.com/pglombardo/PasswordPusher/pull/5260" target="_blank" rel="noopener">pull request #5260</a> puts both checks inside one <code class="code-tag">with_lock</code> block, which reloads the user&rsquo;s OTP state under a row lock:</p>
+      <pre><code>with_lock do
+  if otp_secret.present?
+    token_time = totp.verify(normalized, after: last_otp_timestep, drift_behind: 15)
+    if token_time
+      update!(last_otp_timestep: token_time.to_i)
+      next true
+    end
+  end
+
+  consume_backup_code!(normalized)
+end</code></pre>
+      <p>In a two-thread test, both threads had the same code accepted before the change (<code class="code-tag">[true, true]</code>) and only one after it (<code class="code-tag">[true, false]</code>). The regression test checks that the code is already removed before the lock is released.</p>
+      <div class="maintainer-quote">
+        <em>&ldquo;Thank you for this fix, @Huge! The change is clean and well tested, and I appreciate the contribution.&rdquo;</em>
+        <span class="author-tag">&mdash; pglombardo (PasswordPusher)</span>
+      </div>
+
+      <h2 id="timeline">Timeline</h2>
+      <ul class="story-timeline">
+        <li><strong>2 Nov 2026.</strong> A scan of PasswordPusher flagged the backup code check outside the lock.</li>
+        <li><strong>20 Dec.</strong> We opened <a href="https://github.com/pglombardo/PasswordPusher/pull/5260" target="_blank" rel="noopener">pull request #5260</a> with the fix and a regression test.</li>
+        <li><strong>24 Dec.</strong> Merged.</li>
+        <li><strong>27 Dec.</strong> Released in <a href="https://github.com/pglombardo/PasswordPusher/releases/tag/v2.20.5" target="_blank" rel="noopener">v2.20.5</a> and listed in its release notes.</li>
+      </ul>
+
+      <h2 id="takeaway">How to read this</h2>
+      <p>This is low severity. An attacker already needs the account password and a valid backup code; the race only lets that one code be used more than once at the same moment, for example to open an extra session. The per-user limit of 5 attempts in 20 seconds does not stop simultaneous requests. Because the practical risk is low, we sent it as an ordinary public pull request rather than a private report. Our triage rated it medium; we would call it low. Findings are leads for people, not verdicts.</p>
+
+      <h2 id="sources">Sources</h2>
+      <ul>
+        <li><a href="https://github.com/pglombardo/PasswordPusher/pull/5260" target="_blank" rel="noopener">Our pull request pglombardo/PasswordPusher#5260</a></li>
+        <li><a href="https://github.com/pglombardo/PasswordPusher/commit/d99d48c2ad16eb752a6e038657a0d5a8e4e0a8fd" target="_blank" rel="noopener">Commit d99d48c</a></li>
+        <li><a href="https://github.com/pglombardo/PasswordPusher/releases/tag/v2.20.5" target="_blank" rel="noopener">PasswordPusher v2.20.5</a></li>
+      </ul>
+      <p><a href="../">&larr; Back to Updates</a></p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 BudgetScan. Built on AISLE&rsquo;s open-source <a href="https://github.com/weareaisle/nano-analyzer" target="_blank" rel="noopener">nano-analyzer</a> (Apache-2.0); independent project, not affiliated with AISLE.</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="../../stories/">Updates</a>
+        <a href="../../privacy/">Privacy</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

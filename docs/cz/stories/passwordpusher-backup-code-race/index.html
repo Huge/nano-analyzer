@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+  <title>PasswordPusher: jeden záložní 2FA kód mohl projít dvakrát | BudgetScan</title>
+  <meta name="description" content="Dva současné požadavky se stejným záložním kódem mohly oba uspět. Naše oprava dává kontrolu i spotřebování kódu pod jeden zámek a vyšla ve v2.20.5.">
+  <link rel="canonical" href="https://huge.github.io/nano-analyzer/cz/stories/passwordpusher-backup-code-race/">
+  <link rel="alternate" hreflang="en" href="https://huge.github.io/nano-analyzer/stories/passwordpusher-backup-code-race/">
+  <link rel="alternate" hreflang="cs" href="https://huge.github.io/nano-analyzer/cz/stories/passwordpusher-backup-code-race/">
+  <link rel="alternate" hreflang="x-default" href="https://huge.github.io/nano-analyzer/stories/passwordpusher-backup-code-race/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BudgetScan">
+  <meta property="og:title" content="PasswordPusher: jeden záložní 2FA kód mohl projít dvakrát">
+  <meta property="og:description" content="Dva současné požadavky se stejným záložním kódem mohly oba uspět. Naše oprava dává kontrolu i spotřebování kódu pod jeden zámek a vyšla ve v2.20.5.">
+  <meta property="og:url" content="https://huge.github.io/nano-analyzer/cz/stories/passwordpusher-backup-code-race/">
+  <meta property="og:locale" content="cs_CZ">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#0b0b0d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L3 7V12C3 17.52 6.84 22.48 12 24C17.16 22.48 21 17.52 21 12V7L12 2Z' fill='%239aa8ff' fill-opacity='.35' stroke='%239aa8ff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../../" class="brand-logo">
+        <span class="logo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v5c0 5.5 3.8 10.5 9 12 5.2-1.5 9-6.5 9-12V7z"/><path d="M12 17V8M8.5 11.5 12 8l3.5 3.5"/></svg></span>
+        <span class="brand-name">BudgetScan</span>
+      </a>
+      <nav class="nav-links" aria-label="Hlavní">
+        <a href="../../stories/" aria-current="page">Novinky</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="../../../stories/passwordpusher-backup-code-race/" class="lang-btn" lang="en" hreflang="en" aria-label="EN — English version">EN</a>
+        <a href="../../#contact" class="btn btn-nav">Napište nám</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc">
+    <div class="container doc-container">
+      <p><span class="tag-status tag-available">Vydáno ve v2.20.5, 27. 12. 2026</span> &nbsp;Oprava v upstreamu PasswordPusher</p>
+      <h1>PasswordPusher: jeden záložní 2FA kód mohl projít dvakrát</h1>
+      <p>Náš skener upozornil, že <a href="https://github.com/pglombardo/PasswordPusher" target="_blank" rel="noopener">PasswordPusher</a>, open-source aplikace pro sdílení hesel a tajemství přes odkazy s omezenou platností, s asi 3 300 hvězdami na GitHubu, mohl jednorázový záložní kód dvoufaktorového přihlášení přijmout dvakrát. Otevřeli jsme pull request s opravou a regresním testem. Byl začleněn 24. 12. 2026 a 27. 12. vyšel ve v2.20.5.</p>
+
+      <h2 id="problem">Co bylo špatně</h2>
+      <p><code class="code-tag">verify_and_consume_otp!</code> si pro kontrolu TOTP kódu bral databázový zámek, ale záložní kódy kontroloval a mazal až po jeho uvolnění, a u účtu bez TOTP tajemství úplně bez zámku. Dva požadavky se stejným záložním kódem přicházející současně mohly oba přečíst seznam nepoužitých kódů, oba najít shodu a oba uspět dřív, než některý z nich odstranění uložil. Zkráceno z původního kódu:</p>
+      <pre><code>if otp_secret.present?
+  with_lock do
+    reload
+    token_time = totp.verify(normalized, after: last_otp_timestep, drift_behind: 15)
+    if token_time
+      update!(last_otp_timestep: token_time.to_i)
+      return true
+    end
+  end
+end
+
+consume_backup_code!(normalized)   # mimo zámek</code></pre>
+
+      <h2 id="fix">Jak to bylo opraveno</h2>
+      <p>Náš <a href="https://github.com/pglombardo/PasswordPusher/pull/5260" target="_blank" rel="noopener">pull request #5260</a> dává obě kontroly do jednoho bloku <code class="code-tag">with_lock</code>, který pod řádkovým zámkem znovu načte OTP stav uživatele:</p>
+      <pre><code>with_lock do
+  if otp_secret.present?
+    token_time = totp.verify(normalized, after: last_otp_timestep, drift_behind: 15)
+    if token_time
+      update!(last_otp_timestep: token_time.to_i)
+      next true
+    end
+  end
+
+  consume_backup_code!(normalized)
+end</code></pre>
+      <p>Ve dvouvláknovém testu byl před změnou stejný kód přijat oběma vlákny (<code class="code-tag">[true, true]</code>), po ní jen jedním (<code class="code-tag">[true, false]</code>). Regresní test ověřuje, že kód je odstraněný ještě před uvolněním zámku.</p>
+      <div class="maintainer-quote">
+        <em>&bdquo;Thank you for this fix, @Huge! The change is clean and well tested, and I appreciate the contribution.&ldquo;</em>
+        <span class="author-tag">&mdash; pglombardo (PasswordPusher)</span>
+      </div>
+
+      <h2 id="timeline">Časová osa</h2>
+      <ul class="story-timeline">
+        <li><strong>2. 11. 2026.</strong> Sken PasswordPusheru upozornil na kontrolu záložního kódu mimo zámek.</li>
+        <li><strong>20. 12.</strong> Otevřeli jsme <a href="https://github.com/pglombardo/PasswordPusher/pull/5260" target="_blank" rel="noopener">pull request #5260</a> s opravou a regresním testem.</li>
+        <li><strong>24. 12.</strong> Začleněno.</li>
+        <li><strong>27. 12.</strong> Vydáno ve <a href="https://github.com/pglombardo/PasswordPusher/releases/tag/v2.20.5" target="_blank" rel="noopener">v2.20.5</a> a uvedeno v poznámkách k vydání.</li>
+      </ul>
+
+      <h2 id="takeaway">Jak to číst</h2>
+      <p>Závažnost je nízká. Útočník už musí mít heslo k účtu i platný záložní kód; souběh jen umožní ten jeden kód použít ve stejný okamžik vícekrát, třeba k otevření další relace. Limit 5 pokusů za 20 sekund na uživatele souběžné požadavky nezastaví. Protože praktické riziko je nízké, poslali jsme opravu jako běžný veřejný pull request, ne jako soukromé hlášení. Naše triáž ji hodnotila jako střední; my bychom řekli nízká. Nálezy jsou podněty pro lidi, ne rozsudky.</p>
+
+      <h2 id="sources">Zdroje</h2>
+      <ul>
+        <li><a href="https://github.com/pglombardo/PasswordPusher/pull/5260" target="_blank" rel="noopener">Náš pull request pglombardo/PasswordPusher#5260</a></li>
+        <li><a href="https://github.com/pglombardo/PasswordPusher/commit/d99d48c2ad16eb752a6e038657a0d5a8e4e0a8fd" target="_blank" rel="noopener">Commit d99d48c</a></li>
+        <li><a href="https://github.com/pglombardo/PasswordPusher/releases/tag/v2.20.5" target="_blank" rel="noopener">PasswordPusher v2.20.5</a></li>
+      </ul>
+      <p><a href="../">&larr; Zpět na novinky</a></p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 BudgetScan. Postaveno na open-source <a href="https://github.com/weareaisle/nano-analyzer" target="_blank" rel="noopener">nano-analyzer</a> od AISLE (Apache-2.0); nezávislý projekt, nejsme s AISLE propojeni.</p>
+      <nav class="footer-nav" aria-label="Patička">
+        <a href="../../stories/">Novinky</a>
+        <a href="../../privacy/">Soukromí</a>
+        <a href="../../#contact">Kontakt</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

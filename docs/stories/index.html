@@ -94,6 +94,26 @@
       </div>
 
       <article class="story-card">
+        <span class="story-badge">Released upstream &bull; December 2026</span>
+        <h3><a href="passwordpusher-backup-code-race/">PasswordPusher: one 2FA backup code could be accepted twice</a></h3>
+        <p><a href="https://github.com/pglombardo/PasswordPusher" target="_blank" rel="noopener">PasswordPusher</a> shares passwords through links that expire, with about 3,300 stars. It checked single-use backup codes outside its database lock, so two requests arriving together with the same code could both succeed. Our fix with a regression test was merged and released in v2.20.5.</p>
+        <div class="maintainer-quote">
+          <em>&ldquo;The change is clean and well tested, and I appreciate the contribution.&rdquo;</em>
+          <span class="author-tag">&mdash; pglombardo (PasswordPusher)</span>
+        </div>
+        <ul class="story-timeline">
+          <li><strong>20 Dec 2026.</strong> We opened pull request #5260.</li>
+          <li><strong>24&#8211;27 Dec.</strong> Merged, then released in v2.20.5.</li>
+        </ul>
+        <ul class="story-links">
+          <li><a href="passwordpusher-backup-code-race/"><strong>Read the full story &rarr;</strong></a></li>
+          <li><a href="https://github.com/pglombardo/PasswordPusher/pull/5260" target="_blank" rel="noopener">Pull request #5260</a></li>
+          <li><a href="https://github.com/pglombardo/PasswordPusher/releases/tag/v2.20.5" target="_blank" rel="noopener">Release v2.20.5</a></li>
+        </ul>
+        <p class="story-caveat"><strong>How to read this.</strong> Low severity: an attacker needs the password and a valid backup code already, and gains only an extra use of that code. Findings are leads for people, not verdicts.</p>
+      </article>
+
+      <article class="story-card">
         <span class="story-badge">Released upstream &bull; November 2026</span>
         <h3><a href="superfile-archive-path-escape/">superfile: extracting an archive could write outside its folder</a></h3>
         <p><a href="https://github.com/yorukot/superfile" target="_blank" rel="noopener">superfile</a> is a terminal file manager with about 24,000 stars. The library version it used to unpack archives compared paths as plain text, so a crafted entry could create or overwrite files next to the output folder. We reported it privately; the project upgraded the library, released v1.6.1 and published an advisory crediting us.</p>

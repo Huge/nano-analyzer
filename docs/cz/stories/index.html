@@ -88,6 +88,26 @@
       </div>
 
       <article class="story-card">
+        <span class="story-badge">Vydáno v upstreamu &bull; prosinec 2026</span>
+        <h3><a href="passwordpusher-backup-code-race/">PasswordPusher: jeden záložní 2FA kód mohl projít dvakrát</a></h3>
+        <p><a href="https://github.com/pglombardo/PasswordPusher" target="_blank" rel="noopener">PasswordPusher</a> sdílí hesla přes odkazy s omezenou platností, s asi 3 300 hvězdami. Jednorázové záložní kódy kontroloval mimo databázový zámek, takže dva současné požadavky se stejným kódem mohly oba uspět. Naše oprava s regresním testem byla začleněna a vyšla ve v2.20.5.</p>
+        <div class="maintainer-quote">
+          <em>&bdquo;The change is clean and well tested, and I appreciate the contribution.&ldquo;</em>
+          <span class="author-tag">&mdash; pglombardo (PasswordPusher)</span>
+        </div>
+        <ul class="story-timeline">
+          <li><strong>20. 12. 2026.</strong> Otevřeli jsme pull request #5260.</li>
+          <li><strong>24.&#8211;27. 12.</strong> Začleněno a vydáno ve v2.20.5.</li>
+        </ul>
+        <ul class="story-links">
+          <li><a href="passwordpusher-backup-code-race/"><strong>Přečíst celý příběh &rarr;</strong></a></li>
+          <li><a href="https://github.com/pglombardo/PasswordPusher/pull/5260" target="_blank" rel="noopener">Pull request #5260</a></li>
+          <li><a href="https://github.com/pglombardo/PasswordPusher/releases/tag/v2.20.5" target="_blank" rel="noopener">Vydání v2.20.5</a></li>
+        </ul>
+        <p class="story-caveat"><strong>Jak to číst.</strong> Nízká závažnost: útočník už musí mít heslo i platný záložní kód a získá jen jedno použití kódu navíc. Nálezy jsou podněty pro lidi, ne rozsudky.</p>
+      </article>
+
+      <article class="story-card">
         <span class="story-badge">Vydáno v upstreamu &bull; listopad 2026</span>
         <h3><a href="superfile-archive-path-escape/">superfile: rozbalení archivu mohlo zapsat mimo cílovou složku</a></h3>
         <p><a href="https://github.com/yorukot/superfile" target="_blank" rel="noopener">superfile</a> je správce souborů do terminálu s asi 24 000 hvězdami. Verze knihovny, kterou rozbaloval archivy, porovnávala cesty jako prostý text, takže upravená položka mohla vytvořit nebo přepsat soubory vedle cílové složky. Nahlásili jsme to soukromě; projekt knihovnu aktualizoval, vydal v1.6.1 a zveřejnil advisory, kde nás uvádí.</p>
