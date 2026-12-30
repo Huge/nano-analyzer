@@ -45,10 +45,10 @@
     <div class="container doc-container">
       <p><span class="tag-status tag-available">Opraveno ve v1.6.1, 20. 11. 2026</span> &nbsp;Bezpečnostní advisory na základě našeho hlášení</p>
       <h1>superfile: rozbalení archivu mohlo zapsat mimo cílovou složku</h1>
-      <p>Náš skener upozornil, že <a href="https://github.com/yorukot/superfile" target="_blank" rel="noopener">superfile</a>, open-source správce souborů do terminálu napsaný v Go, s asi 24 000 hvězdami na GitHubu, mohl při rozbalování archivu zapsat soubory mimo cílovou složku. Nahlásili jsme to soukromě 21. 10. 2026 s reprodukcí a patchem. Projekt chybu 19. 11. opravil, 20. 11. vydal v1.6.1 a zveřejnil <a href="https://github.com/yorukot/superfile/security/advisories/GHSA-3fx4-fc6c-7v6w" target="_blank" rel="noopener">GHSA-3fx4-fc6c-7v6w</a>, kde nás uvádí jako nahlašovatele.</p>
+      <p>Náš skener upozornil, že <a href="https://github.com/yorukot/superfile" target="_blank" rel="noopener">superfile</a>, open-source správce souborů do terminálu napsaný v Go, s asi 24&#160;000 hvězdami na GitHubu, mohl při rozbalování archivu zapsat soubory mimo cílovou složku. Nahlásili jsme to soukromě 21. 10. 2026 s reprodukcí a patchem. Projekt chybu 19. 11. opravil, 20. 11. vydal v1.6.1 a zveřejnil <a href="https://github.com/yorukot/superfile/security/advisories/GHSA-3fx4-fc6c-7v6w" target="_blank" rel="noopener">GHSA-3fx4-fc6c-7v6w</a>, kde nás uvádí jako autora hlášení.</p>
 
       <h2 id="problem">Co bylo špatně</h2>
-      <p>Klávesa pro rozbalení (ve výchozím nastavení <code class="code-tag">Ctrl+E</code>) vytvoří složku pojmenovanou podle archivu a předá archiv knihovně <a href="https://github.com/golift/xtractr" target="_blank" rel="noopener">xtractr</a> s touto složkou jako cílem. superfile sám jména položek nekontroluje. Verze xtractr, které používal, ověřovaly, že položka zůstala uvnitř, porovnáním začátku obou cest jako textu, bez oddělovače adresářů:</p>
+      <p>Klávesa pro rozbalení (ve výchozím nastavení <code class="code-tag">Ctrl+E</code>) vytvoří složku pojmenovanou podle archivu (bez přípony) a předá archiv knihovně <a href="https://github.com/golift/xtractr" target="_blank" rel="noopener">xtractr</a> s touto složkou jako cílem. superfile sám jména položek nekontroluje. Použité verze xtractr ověřovaly, jestli položka zůstává uvnitř, jen porovnáním začátku obou cest jako textu, bez oddělovače adresářů:</p>
       <pre><code>cílová složka:   /home/u/dl/archive
 položka:         ../archive-escaped/pwned.txt
 výsledná cesta:  /home/u/dl/archive-escaped/pwned.txt
@@ -57,10 +57,10 @@ strings.HasPrefix(path, outputDir) // true, přitom je to jiná složka</code></
       <p>Takto sestavené archivy zip i tar zapsaly soubor vedle cílové složky, a to na větvi <code class="code-tag">main</code> i ve verzi 1.6.0. Advisory uvádí jako zasažené verze 1.1.3 až 1.6.0.</p>
 
       <h2 id="reach">Kam až to dosáhlo</h2>
-      <p>Nešlo o zápis kamkoli na disk. Prošly jen cesty v nadřazené složce archivu, jejichž jméno začíná jménem cílové složky: rozbalení <code class="code-tag">~/Downloads/release.zip</code> mohlo vytvořit nebo přepsat cokoli odpovídající <code class="code-tag">~/Downloads/release*</code>. Uživatel musí archiv sám rozbalit a útočník musí znát nebo uhádnout jméno, pod kterým je uložený. Advisory hodnotí závažnost jako střední.</p>
+      <p>Tato chyba neumožňovala zápis kamkoli na disk. Prošly přes ni jen cesty pod nadřazenou složkou archivu, jejichž jméno začíná jménem cílové složky: rozbalení <code class="code-tag">~/Downloads/release.zip</code> mohlo vytvořit nebo přepsat cokoli odpovídající <code class="code-tag">~/Downloads/release*</code>. Uživatel musí archiv sám rozbalit a útočník musí znát nebo uhádnout jméno, pod kterým je uložený. Advisory hodnotí závažnost jako střední.</p>
 
       <h2 id="fix">Jak to bylo opraveno</h2>
-      <p>Knihovna xtractr už díru měla zavřenou (commit <a href="https://github.com/golift/xtractr/commit/5e7856d" target="_blank" rel="noopener">5e7856d</a>, ve v0.4.1); superfile ale stál na starší verzi. Navrhli jsme přechod na v0.8.0 s testem, který rozbalí zip a tar s takovou položkou; před změnou selhal a po ní prošel. Projekt upgrade provedl v <a href="https://github.com/yorukot/superfile/pull/1719" target="_blank" rel="noopener">pull requestu #1719</a>, rovnou na v0.9.0 a s vlastními regresními testy pro zip i tar, které pokrývají i symlinky v cílové složce mířící ven.</p>
+      <p>Knihovna xtractr už tuto chybu měla opravenou (commit <a href="https://github.com/golift/xtractr/commit/5e7856d" target="_blank" rel="noopener">5e7856d</a>, ve v0.4.1); superfile ale zůstával na starší verzi. Navrhli jsme přechod na v0.8.0 s testem, který rozbalí zip a tar s takovou položkou; před změnou selhal a po ní prošel. Projekt upgrade provedl v <a href="https://github.com/yorukot/superfile/pull/1719" target="_blank" rel="noopener">pull requestu #1719</a>, rovnou na v0.9.0, s vlastními regresními testy pro zip i tar, které pokrývají i symlinky v cílové složce mířící ven.</p>
 
       <h2 id="timeline">Časová osa</h2>
       <ul class="story-timeline">
@@ -71,7 +71,7 @@ strings.HasPrefix(path, outputDir) // true, přitom je to jiná složka</code></
       </ul>
 
       <h2 id="takeaway">Jak to číst</h2>
-      <p>Chyba byla v závislosti a knihovna ji opravila dřív, než jsme na ni narazili. Náš podíl je, že jsme si všimli, že superfile stále běží na starém kódu, ukázali, co to pro superfile znamená, a soukromě to projektu řekli. Poznámky k vydání v1.6.1 opravu uvádějí jen jako &bdquo;Update xtractr to v0.9.0&ldquo;. Pokud superfile používáte, aktualizujte na 1.6.1 nebo novější. Nálezy jsou podněty pro lidi, ne rozsudky.</p>
+      <p>Chyba byla v závislosti a knihovna ji opravila dřív, než jsme na ni narazili. Náš podíl je, že jsme si všimli, že superfile stále běží na starém kódu, ukázali, co to pro superfile znamená, a soukromě to projektu nahlásili. Poznámky k vydání v1.6.1 opravu uvádějí jen jako &bdquo;Update xtractr to v0.9.0&ldquo;. Pokud superfile používáte, aktualizujte na 1.6.1 nebo novější. Nálezy jsou podněty pro lidi, ne rozsudky.</p>
 
       <h2 id="sources">Zdroje</h2>
       <ul>
