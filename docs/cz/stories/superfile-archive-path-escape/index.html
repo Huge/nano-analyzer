@@ -57,7 +57,7 @@ strings.HasPrefix(path, outputDir) // true, přitom je to jiná složka</code></
       <p>Takto sestavené archivy zip i tar zapsaly soubor vedle cílové složky, a to na větvi <code class="code-tag">main</code> i ve verzi 1.6.0. Advisory uvádí jako zasažené verze 1.1.3 až 1.6.0.</p>
 
       <h2 id="reach">Kam až to dosáhlo</h2>
-      <p>Tato chyba neumožňovala zápis kamkoli na disk. Prošly přes ni jen cesty pod nadřazenou složkou archivu, jejichž jméno začíná jménem cílové složky: rozbalení <code class="code-tag">~/Downloads/release.zip</code> mohlo vytvořit nebo přepsat cokoli odpovídající <code class="code-tag">~/Downloads/release*</code>. Uživatel musí archiv sám rozbalit a útočník musí znát nebo uhádnout jméno, pod kterým je uložený. Advisory hodnotí závažnost jako střední.</p>
+      <p>Tato chyba neumožňovala zápis kamkoli na disk. Prošly přes ni jen cesty pod nadřazenou složkou archivu, jejichž jméno začíná jménem cílové složky: rozbalení <code class="code-tag">~/Downloads/release.zip</code> mohlo vytvořit nebo přepsat cokoli, co odpovídá vzoru <code class="code-tag">~/Downloads/release*</code>. Uživatel musí archiv sám rozbalit a útočník musí znát nebo uhádnout jméno, pod kterým je uložený. Advisory hodnotí závažnost jako střední.</p>
 
       <h2 id="fix">Jak to bylo opraveno</h2>
       <p>Knihovna xtractr už tuto chybu měla opravenou (commit <a href="https://github.com/golift/xtractr/commit/5e7856d" target="_blank" rel="noopener">5e7856d</a>, ve v0.4.1); superfile ale zůstával na starší verzi. Navrhli jsme přechod na v0.8.0 s testem, který rozbalí zip a tar s takovou položkou; před změnou selhal a po ní prošel. Projekt upgrade provedl v <a href="https://github.com/yorukot/superfile/pull/1719" target="_blank" rel="noopener">pull requestu #1719</a>, rovnou na v0.9.0, s vlastními regresními testy pro zip i tar, které pokrývají i symlinky v cílové složce mířící ven.</p>
@@ -71,14 +71,14 @@ strings.HasPrefix(path, outputDir) // true, přitom je to jiná složka</code></
       </ul>
 
       <h2 id="takeaway">Jak to číst</h2>
-      <p>Chyba byla v závislosti a knihovna ji opravila dřív, než jsme na ni narazili. Náš podíl je, že jsme si všimli, že superfile stále běží na starém kódu, ukázali, co to pro superfile znamená, a soukromě to projektu nahlásili. Poznámky k vydání v1.6.1 opravu uvádějí jen jako &bdquo;Update xtractr to v0.9.0&ldquo;. Pokud superfile používáte, aktualizujte na 1.6.1 nebo novější. Nálezy jsou podněty pro lidi, ne rozsudky.</p>
+      <p>Chyba byla v závislosti a knihovna ji opravila dřív, než jsme na ni narazili. Náš podíl: všimli jsme si, že superfile stále běží na starém kódu, ukázali jsme, co to pro něj znamená, a soukromě to projektu nahlásili. Poznámky k vydání v1.6.1 opravu uvádějí jen jako &bdquo;Update xtractr to v0.9.0&ldquo;. Pokud superfile používáte, aktualizujte na 1.6.1 nebo novější. Nálezy jsou podněty pro lidi, ne rozsudky.</p>
 
       <h2 id="sources">Zdroje</h2>
       <ul>
         <li><a href="https://github.com/yorukot/superfile/security/advisories/GHSA-3fx4-fc6c-7v6w" target="_blank" rel="noopener">Advisory GHSA-3fx4-fc6c-7v6w</a></li>
         <li><a href="https://github.com/yorukot/superfile/pull/1719" target="_blank" rel="noopener">Pull request yorukot/superfile#1719</a></li>
         <li><a href="https://github.com/yorukot/superfile/releases/tag/v1.6.1" target="_blank" rel="noopener">superfile v1.6.1</a></li>
-        <li><a href="https://github.com/golift/xtractr/commit/5e7856d" target="_blank" rel="noopener">commit 5e7856d v xtractr</a></li>
+        <li><a href="https://github.com/golift/xtractr/commit/5e7856d" target="_blank" rel="noopener">Commit 5e7856d v knihovně xtractr</a></li>
       </ul>
       <p><a href="../">&larr; Zpět na novinky</a></p>
     </div>
