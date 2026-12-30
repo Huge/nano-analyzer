@@ -63,7 +63,7 @@ end
 consume_backup_code!(normalized)   # outside the lock</code></pre>
 
       <h2 id="fix">How it was fixed</h2>
-      <p>Our <a href="https://github.com/pglombardo/PasswordPusher/pull/5260" target="_blank" rel="noopener">pull request #5260</a> puts both checks inside one <code class="code-tag">with_lock</code> block, which reloads the user&rsquo;s OTP state under a row lock:</p>
+      <p>Our <a href="https://github.com/pglombardo/PasswordPusher/pull/5260" target="_blank" rel="noopener">pull request #5260</a> puts both checks inside one <code class="code-tag">with_lock</code> block, which reloads the user&rsquo;s OTP state under a database lock:</p>
       <pre><code>with_lock do
   if otp_secret.present?
     token_time = totp.verify(normalized, after: last_otp_timestep, drift_behind: 15)
@@ -75,7 +75,7 @@ consume_backup_code!(normalized)   # outside the lock</code></pre>
 
   consume_backup_code!(normalized)
 end</code></pre>
-      <p>In a two-thread test, both threads had the same code accepted before the change (<code class="code-tag">[true, true]</code>) and only one after it (<code class="code-tag">[true, false]</code>). The regression test checks that the code is already removed before the lock is released.</p>
+      <p>In a two-thread probe that held both threads until each was ready to save, both had the same code accepted before the change (<code class="code-tag">[true, true]</code>) and only one after it (<code class="code-tag">[true, false]</code>). The regression test checks that the code is already removed before the lock is released.</p>
       <div class="maintainer-quote">
         <em>&ldquo;Thank you for this fix, @Huge! The change is clean and well tested, and I appreciate the contribution.&rdquo;</em>
         <span class="author-tag">&mdash; pglombardo (PasswordPusher)</span>

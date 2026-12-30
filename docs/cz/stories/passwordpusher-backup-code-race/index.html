@@ -45,7 +45,7 @@
     <div class="container doc-container">
       <p><span class="tag-status tag-available">Vydáno ve v2.20.5, 27. 12. 2026</span> &nbsp;Oprava v upstreamu PasswordPusher</p>
       <h1>PasswordPusher: jeden záložní 2FA kód mohl projít dvakrát</h1>
-      <p>Náš skener upozornil, že <a href="https://github.com/pglombardo/PasswordPusher" target="_blank" rel="noopener">PasswordPusher</a>, open-source aplikace pro sdílení hesel a tajemství přes odkazy s omezenou platností, s asi 3 300 hvězdami na GitHubu, mohl jednorázový záložní kód dvoufaktorového přihlášení přijmout dvakrát. Otevřeli jsme pull request s opravou a regresním testem. Byl začleněn 24. 12. 2026 a 27. 12. vyšel ve v2.20.5.</p>
+      <p>Náš skener upozornil, že <a href="https://github.com/pglombardo/PasswordPusher" target="_blank" rel="noopener">PasswordPusher</a>, open-source aplikace pro sdílení hesel a tajemství přes odkazy s omezenou platností, s asi 3&#160;300 hvězdami na GitHubu, mohl jednorázový záložní kód dvoufaktorového přihlášení přijmout dvakrát. Otevřeli jsme pull request s opravou a regresním testem. Byl začleněn 24. 12. 2026 a 27. 12. vyšel ve v2.20.5.</p>
 
       <h2 id="problem">Co bylo špatně</h2>
       <p><code class="code-tag">verify_and_consume_otp!</code> si pro kontrolu TOTP kódu bral databázový zámek, ale záložní kódy kontroloval a mazal až po jeho uvolnění, a u účtu bez TOTP tajemství úplně bez zámku. Dva požadavky se stejným záložním kódem přicházející současně mohly oba přečíst seznam nepoužitých kódů, oba najít shodu a oba uspět dřív, než některý z nich odstranění uložil. Zkráceno z původního kódu:</p>
@@ -63,7 +63,7 @@ end
 consume_backup_code!(normalized)   # mimo zámek</code></pre>
 
       <h2 id="fix">Jak to bylo opraveno</h2>
-      <p>Náš <a href="https://github.com/pglombardo/PasswordPusher/pull/5260" target="_blank" rel="noopener">pull request #5260</a> dává obě kontroly do jednoho bloku <code class="code-tag">with_lock</code>, který pod řádkovým zámkem znovu načte OTP stav uživatele:</p>
+      <p>Náš <a href="https://github.com/pglombardo/PasswordPusher/pull/5260" target="_blank" rel="noopener">pull request #5260</a> dává obě kontroly do jednoho bloku <code class="code-tag">with_lock</code>, který pod databázovým zámkem znovu načte OTP stav uživatele:</p>
       <pre><code>with_lock do
   if otp_secret.present?
     token_time = totp.verify(normalized, after: last_otp_timestep, drift_behind: 15)
@@ -75,7 +75,7 @@ consume_backup_code!(normalized)   # mimo zámek</code></pre>
 
   consume_backup_code!(normalized)
 end</code></pre>
-      <p>Ve dvouvláknovém testu byl před změnou stejný kód přijat oběma vlákny (<code class="code-tag">[true, true]</code>), po ní jen jedním (<code class="code-tag">[true, false]</code>). Regresní test ověřuje, že kód je odstraněný ještě před uvolněním zámku.</p>
+      <p>V pokusu se dvěma vlákny, která před uložením počkala jedno na druhé, byl před změnou stejný kód přijat oběma (<code class="code-tag">[true, true]</code>), po ní jen jedním (<code class="code-tag">[true, false]</code>). Regresní test ověřuje, že kód je odstraněný ještě před uvolněním zámku.</p>
       <div class="maintainer-quote">
         <em>&bdquo;Thank you for this fix, @Huge! The change is clean and well tested, and I appreciate the contribution.&ldquo;</em>
         <span class="author-tag">&mdash; pglombardo (PasswordPusher)</span>
@@ -90,7 +90,7 @@ end</code></pre>
       </ul>
 
       <h2 id="takeaway">Jak to číst</h2>
-      <p>Závažnost je nízká. Útočník už musí mít heslo k účtu i platný záložní kód; souběh jen umožní ten jeden kód použít ve stejný okamžik vícekrát, třeba k otevření další relace. Limit 5 pokusů za 20 sekund na uživatele souběžné požadavky nezastaví. Protože praktické riziko je nízké, poslali jsme opravu jako běžný veřejný pull request, ne jako soukromé hlášení. Naše triáž ji hodnotila jako střední; my bychom řekli nízká. Nálezy jsou podněty pro lidi, ne rozsudky.</p>
+      <p>Závažnost je nízká. Útočník už musí mít heslo k účtu i platný záložní kód; souběh jen umožní ten jeden kód použít ve stejný okamžik vícekrát, třeba k otevření další relace. Limit 5 pokusů za 20 sekund na uživatele souběžné požadavky nezastaví. Protože praktické riziko je nízké, poslali jsme opravu jako běžný veřejný pull request, ne jako soukromé hlášení. Naše triáž chybu hodnotila jako střední; my ji hodnotíme jako nízkou. Nálezy jsou podněty pro lidi, ne rozsudky.</p>
 
       <h2 id="sources">Zdroje</h2>
       <ul>
